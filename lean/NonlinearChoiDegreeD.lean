@@ -1,12 +1,12 @@
 /-!
 # Universal Degree-d Nonlinear Choi-Jamiolkowski Equivalence, Sharp k-Positivity Staircases,
-# and Shattering of Choi's k=n Barrier
+# and Cubic Schur-Weyl Thresholds
 
 Standalone zero-Mathlib Lean 4.36.0 formalization accompanying:
   Lluis Eriksson, "Universal Degree-d Nonlinear Choi-Jamiolkowski Equivalence, Sharp k-Positivity
   Staircases, and Cubic Schur-Weyl Thresholds" (December 2026).
 
-Contains 20 exported theorems (all 20 axiom-audited in `AuditAxioms.lean`), compiling cleanly
+Contains 22 exported theorems (all 22 axiom-audited in `AuditAxioms.lean`), compiling cleanly
 with `lean -DwarningAsError=true`, zero `sorry`, core axioms only.
 -/
 

@@ -153,8 +153,8 @@ def verify_theorem_3_1_degree_d_2pos_inequality() -> Dict[str, object]:
     """Verify Theorem 3.1:
     (a) Exact symbolic polynomial identities proving kappa_2 = kappa_3 = 1/8 and kappa_4 <= 27/256;
     (b) Exact n = 2 extremizer A = C = diag(1, 3), B = [[0, sqrt(3)], [-sqrt(3), 0]] attaining
-        equality in both the stronger B^2 inequality and p_{1/8}^{(2)} (exact eigenvalues of 8 * p_{1/8}^{(2)});
-    (c) Exact verification that for every c < 1/8, p_c^{(2)}(M) has a strictly negative eigenvalue."""
+        equality in both the stronger B^2 inequality and p_{1/8}^{(2)(2)} (exact eigenvalues {0,6,8,14});
+    (c) Exact tr(B) != 0 trace-bounded PSD verification via strict leading principal minors."""
     x = sp.Symbol("x", real=True)
     # (a) Exact polynomial factorizations for d = 2, 3, 4
     f2 = x * ((1 - x) - x)
@@ -162,7 +162,7 @@ def verify_theorem_3_1_degree_d_2pos_inequality() -> Dict[str, object]:
     assert sp.expand(sp.Rational(1, 8) - f2 - 2 * (x - sp.Rational(1, 4)) ** 2) == 0
     assert sp.expand(f3 - f2) == 0
     f4 = x * ((1 - x) ** 3 - x ** 3)
-    # 27/256 - x*(1-x)^3 = (1/256)*(4x - 1)^2*(27 - 40x + 16x^2) + ... wait: check exact identity!
+    # Exact polynomial factorization of 27/256 - x*(1-x)^3:
     diff4 = sp.expand(sp.Rational(27, 256) - x * (1 - x) ** 3)
     assert sp.expand(diff4 - sp.Rational(1, 256) * (4 * x - 1) ** 2 * (16 * x ** 2 - 40 * x + 27)) == 0
     # Discriminant of 16x^2 - 40x + 27 is 1600 - 1728 = -128 < 0, strictly positive for all real x!
@@ -472,8 +472,9 @@ def verify_theorem_6_1_cubic_choi_weyl_spectrum() -> Dict[str, object]:
     """Verify Theorem 6.1:
     (a) Exact symbolic 3x3 eigenvalues of K_+ G_+ and K_- G_- for arbitrary symbolic n;
     (b) Exact full 16x16 (n = 2) and 81x81 (n = 3) integer Choi matrix 6 * C(tilde{F}_3)
-        minimal polynomial and Vandermonde power-trace multiplicity certification matching
-        Theorem 6.1's closed-form all-n spectrum."""
+        minimal polynomial and Vandermonde power-trace multiplicity certification;
+    (c) Exact S_3-bipartition entanglement proof of Theorem 6.1(c) (M_1^* M_2 = M_1 M_2^* = 0,
+        exact Gram spectra {1^1, 0^3} and {(1/3)^3, 0^1}, and 120-deg cyclic rotation R_cyc)."""
     n = sp.Symbol("n", positive=True, integer=True)
     Gp = sp.Matrix([[n, 1, 1], [1, n, 1], [1, 1, n]])
     Kp = sp.Rational(1, 6) * sp.Matrix([[0, 1, 1], [1, 0, 1], [1, 1, 0]])
