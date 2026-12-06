@@ -26,6 +26,7 @@ def test_theorem_3_1_degree_d_2pos_inequality():
     assert res["kappa_2"] == "1/8"
     assert res["kappa_3"] == "1/8"
     assert res["extremizer_P_1_8_eigs"] == "{0: 1, 6: 1, 8: 1, 14: 1}"
+    assert res["trace_bounded_trB_nonzero_psd"] == "STRICT_POSITIVE_MINORS"
 
 
 def test_theorem_4_1_universal_lower_staircase_and_k3():
@@ -40,6 +41,7 @@ def test_theorem_4_1_universal_lower_staircase_and_k3():
         "k=5,n=3": "3/4",
         "k=7,n=4": "5/4",
         "k=9,n=5": "7/4",
+        "k=5_direct_trig_S": "diag(3/2, 3/2)",
     }
     assert res["k3_anomaly_witness"] == "37471253/130879702"
 
@@ -56,3 +58,4 @@ def test_theorem_6_1_cubic_choi_weyl_spectrum():
     res = v.verify_theorem_6_1_cubic_choi_weyl_spectrum()
     assert res["exact_full_choi_spectra"]["n=2 (6*C3)"] == {"-3": 2, "-1": 6, "0": 5, "8": 3}
     assert res["exact_full_choi_spectra"]["n=3 (6*C3)"] == {"-4": 6, "-2": 12, "0": 54, "2": 3, "10": 6}
+    assert res["exact_full_choi_spectra"]["n=2_bipartition_shattering"] == {"c2_upper": "7/18", "c_inf": "1/2"}

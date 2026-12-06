@@ -42,7 +42,7 @@ def verify_theorem_2_1_walsh_hadamard_degree_d() -> Dict[str, object]:
         permutations of (0, ..., d-1) survive, each with weight 2^{d-1};
     (b) Exact symbolic verification of the tensor-Choi identity and Walsh-Hadamard
         projection on an arbitrary non-covariant Schur-multiplied quadratic map
-        F_S(X) = S o (X^2) in n = 2 (with 4 symbolic entries of S) and on a non-covariant
+        F_S(X) = S o (X^2) in n = 2 (with 3 symbolic real-symmetric entries of S) and on a non-covariant
         diagonal-weighted cubic map in n = 2."""
     # (a) Exact Walsh-Hadamard filter for d = 2, 3, 4
     perm_counts: Dict[str, int] = {}
@@ -193,12 +193,33 @@ def verify_theorem_3_1_degree_d_2pos_inequality() -> Dict[str, object]:
     q_val = sp.simplify((v_test.T * Pc * v_test)[0, 0])
     assert sp.expand(q_val - (32 * c_sym - 4)) == 0
 
+    # (c) Exact trace-bounded 2-positivity verification for tr(B) != 0 (Theorem 3.1(b)):
+    #     Test M_tb = V^T V with tr(A) = tr(C) = 2, tr(B) = 1 (so |tr B|^2 = 1 <= (1/2)*2*2 = 2),
+    #     confirming p_{1/4}^{(2)}(M_tb) >= 0 via exact PSD split AND checking exact eigenvalues!
+    V_tb = sp.Matrix([[1, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])  # 3 x 4
+    M_tb = V_tb.T * V_tb
+    A_tb = M_tb[:2, :2]
+    B_tb = M_tb[:2, 2:]
+    C_tb = M_tb[2:, 2:]
+    assert sp.trace(A_tb) == 2 and sp.trace(C_tb) == 2 and sp.trace(B_tb) == 1
+    assert sp.trace(B_tb) ** 2 * 2 <= sp.trace(A_tb) * sp.trace(C_tb)
+    P_tb_q = sp.BlockMatrix([
+        [sp.Rational(1, 4) * sp.trace(A_tb) ** 2 * sp.eye(2) + A_tb ** 2,
+         sp.Rational(1, 4) * sp.trace(B_tb) ** 2 * sp.eye(2) + B_tb ** 2],
+        [sp.Rational(1, 4) * sp.trace(B_tb.H) ** 2 * sp.eye(2) + (B_tb.H) ** 2,
+         sp.Rational(1, 4) * sp.trace(C_tb) ** 2 * sp.eye(2) + C_tb ** 2],
+    ]).as_explicit()
+    # Check PSD of P_tb_q via exact leading principal minors (> 0 strictly!)
+    for sz in range(1, 5):
+        assert P_tb_q[:sz, :sz].det() > 0
+
     return {
         "kappa_2": "1/8",
         "kappa_3": "1/8",
         "kappa_4_upper": "27/256",
         "extremizer_M_eigs": "{0: 2, 4: 2}",
         "extremizer_P_1_8_eigs": "{0: 1, 6: 1, 8: 1, 14: 1}",
+        "trace_bounded_trB_nonzero_psd": "STRICT_POSITIVE_MINORS",
     }
 
 
@@ -339,6 +360,38 @@ def verify_theorem_4_1_universal_lower_staircase_and_k3() -> Dict[str, object]:
         # For col j >= 2 (c_{j+1}): M_a col is in E, M_b col is in O -> orthogonal!
         odd_exact[f"k={k},n={m+1}"] = str(sp.Rational(k - 2, 4))
 
+    # (c2) Direct trigonometric/radical verification of the Regular 5-gon Witness (k = 5, m = 2)
+    #      from explicit coordinates a_j = cos(2*pi*j/5), b_j = sin(2*pi*j/5), W = [c_1, s_1] in R^{5x2}:
+    #      verify F^T F = I_5, zero-sum constraints, and exact G5^+ directly via orthogonal change of basis F!
+    e0_5 = sp.Matrix([sp.Integer(1) / sp.sqrt(5) for _ in range(5)])
+    c1_5 = sp.Matrix([sp.sqrt(sp.Rational(2, 5)) * sp.cos(2 * sp.pi * sp.Rational(j, 5)) for j in range(5)])
+    s1_5 = sp.Matrix([sp.sqrt(sp.Rational(2, 5)) * sp.sin(2 * sp.pi * sp.Rational(j, 5)) for j in range(5)])
+    c2_5 = sp.Matrix([sp.sqrt(sp.Rational(2, 5)) * sp.cos(4 * sp.pi * sp.Rational(j, 5)) for j in range(5)])
+    s2_5 = sp.Matrix([sp.sqrt(sp.Rational(2, 5)) * sp.sin(4 * sp.pi * sp.Rational(j, 5)) for j in range(5)])
+    a5 = sp.Matrix([sp.cos(2 * sp.pi * sp.Rational(j, 5)) for j in range(5)])
+    b5 = sp.Matrix([sp.sin(2 * sp.pi * sp.Rational(j, 5)) for j in range(5)])
+    F5 = sp.Matrix.hstack(e0_5, c1_5, s1_5, c2_5, s2_5)
+    assert (F5.T * F5).applyfunc(lambda e: sp.simplify(sp.trigsimp(e))) == sp.eye(5)
+    W5 = sp.Matrix.hstack(c1_5, s1_5)
+    for vec in [a5.multiply_elementwise(a5), a5.multiply_elementwise(b5), b5.multiply_elementwise(b5)]:
+        chk = (W5.T * vec).applyfunc(lambda e: sp.simplify(sp.trigsimp(e)))
+        assert chk == sp.zeros(2, 1)
+    # Build M_a = diag(a5) * W5 and M_b = diag(b5) * W5 directly, then project via orthogonal F5:
+    Ma5_hat = (F5.T * sp.diag(*list(a5)) * W5).applyfunc(lambda e: sp.simplify(sp.trigsimp(e)))
+    Mb5_hat = (F5.T * sp.diag(*list(b5)) * W5).applyfunc(lambda e: sp.simplify(sp.trigsimp(e)))
+    G5_hat = sp.simplify(Ma5_hat * Ma5_hat.T + Mb5_hat * Mb5_hat.T)
+    # Rows/cols 1, 2 (c_1, s_1) are identically zero (kernel K), and submatrix on indices (0, 3, 4) is invertible!
+    assert G5_hat[1, :] == sp.zeros(1, 5) and G5_hat[2, :] == sp.zeros(1, 5)
+    G5_sub = G5_hat.extract([0, 3, 4], [0, 3, 4])
+    G5_sub_inv = G5_sub.inv()
+    Ma5_sub = Ma5_hat.extract([0, 3, 4], [0, 1])
+    Mb5_sub = Mb5_hat.extract([0, 3, 4], [0, 1])
+    S_aa_5 = sp.simplify(sp.trace(Ma5_sub.T * G5_sub_inv * Ma5_sub))
+    S_bb_5 = sp.simplify(sp.trace(Mb5_sub.T * G5_sub_inv * Mb5_sub))
+    S_ab_5 = sp.simplify(sp.trace(Ma5_sub.T * G5_sub_inv * Mb5_sub))
+    assert S_aa_5 == sp.Rational(3, 2) and S_bb_5 == sp.Rational(3, 2) and S_ab_5 == 0
+    odd_exact["k=5_direct_trig_S"] = "diag(3/2, 3/2)"
+
     # (d) Exact small-integer 3-block witness for k=3 anomaly
     V_k3 = [
         sp.Matrix([[-27, -8], [17, -18]]),
@@ -369,7 +422,7 @@ def verify_theorem_4_1_universal_lower_staircase_and_k3() -> Dict[str, object]:
 def verify_theorem_5_1_w_decomp_and_witt_nonattainment() -> Dict[str, object]:
     """Verify Theorem 5.1:
     (a) Exact eigenvalues of C_J restricted to the orthogonal subspace C^n (x) C^n (x) W
-        for n = 2, 3, 4 and every d_w = 1, ..., n confirm lambda_min = -d_w/2 (for d_w < n)
+        for n = 2, 3 and every d_w = 1, ..., n confirm lambda_min = -d_w/2 (for d_w < n)
         and -(n - 1)/2 (for d_w = n);
     (b) Exact flattening rank rank_1(Psi_1) = n for n = 2, 3, 4, 5."""
     min_eigs: Dict[str, str] = {}
@@ -459,6 +512,37 @@ def verify_theorem_6_1_cubic_choi_weyl_spectrum() -> Dict[str, object]:
             mults = list(V.LUsolve(tr_vec))
             assert mults == [sp.Integer(2), sp.Integer(6), sp.Integer(5), sp.Integer(3)]
             specs["n=2 (6*C3)"] = {"-3": 2, "-1": 6, "0": 5, "8": 3}
+
+            # (c) Exact S_3-bipartition entanglement proof of Theorem 6.1(c): c_2^{(3)}(2) <= 7/18 < 1/2!
+            null_e = (M + 3 * I_N).nullspace()
+            assert len(null_e) == 2
+            v1 = null_e[0] / sp.sqrt((null_e[0].H * null_e[0])[0])
+            v2 = null_e[1] - (v1.H * null_e[1])[0] * v1
+            v2 = sp.simplify(v2 / sp.sqrt((v2.H * v2)[0]))
+            # (12|34) 4x4 flattenings M1, M2:
+            M1 = sp.Matrix(4, 4, lambda r, c: v1[r * 4 + c])
+            M2 = sp.Matrix(4, 4, lambda r, c: v2[r * 4 + c])
+            assert M1.H * M2 == sp.zeros(4, 4)
+            assert M1 * M2.H == sp.zeros(4, 4)
+            assert (M1.H * M1).eigenvals() == {sp.Integer(1): 1, sp.Integer(0): 3}
+            assert (M2.H * M2).eigenvals() == {sp.Rational(1, 3): 3, sp.Integer(0): 1}
+            # Cyclic S_3 3-cycle U_cyc on slots (0, 1, 2) preserves E_{-1/2} as exact 120-deg rotation:
+            def apply_cyc(vec: sp.Matrix) -> sp.Matrix:
+                out = sp.zeros(16, 1)
+                for a0, a1, a2, al in itertools.product(range(2), repeat=4):
+                    out[((a1 * 2 + a2) * 2 + a0) * 2 + al] = vec[((a0 * 2 + a1) * 2 + a2) * 2 + al]
+                return out
+            u1 = apply_cyc(v1)
+            u2 = apply_cyc(v2)
+            R_cyc = sp.Matrix([
+                [sp.simplify((v1.H * u1)[0]), sp.simplify((v1.H * u2)[0])],
+                [sp.simplify((v2.H * u1)[0]), sp.simplify((v2.H * u2)[0])],
+            ])
+            assert sp.simplify(u1 - R_cyc[0, 0] * v1 - R_cyc[1, 0] * v2) == sp.zeros(16, 1)
+            assert sp.simplify(u2 - R_cyc[0, 1] * v1 - R_cyc[1, 1] * v2) == sp.zeros(16, 1)
+            assert sp.simplify(R_cyc * R_cyc.H - sp.eye(2)) == sp.zeros(2, 2)
+            assert sp.simplify(sp.trace(R_cyc)) == -1 and sp.simplify(R_cyc.det()) == 1
+            specs["n=2_bipartition_shattering"] = {"c2_upper": "7/18", "c_inf": "1/2"}
         else:
             # Distinct eigenvalues of 6*C3 at n=3: {-4, -2, 0, 2, 10}
             M4 = M2 * M2

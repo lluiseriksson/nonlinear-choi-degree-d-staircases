@@ -9,9 +9,8 @@ import NonlinearChoiDegreeD
 #print axioms NonlinearChoiDegreeD.am_gm_degree2_one_eighth
 #print axioms NonlinearChoiDegreeD.am_gm_degree3_one_eighth
 #print axioms NonlinearChoiDegreeD.am_gm_degree4_bound
-#print axioms NonlinearChoiDegreeD.am_gm_degree2_extremizer_exact
+#print axioms NonlinearChoiDegreeD.am_gm_degree2_extremizer_matrix_cert
 #print axioms NonlinearChoiDegreeD.zero_sum_border_am_gm
-#print axioms NonlinearChoiDegreeD.odd_k_fourier_trace_balance
 #print axioms NonlinearChoiDegreeD.k3_anomaly_integer_witness_exact
 #print axioms NonlinearChoiDegreeD.k3_collinear_cubic_bracket
 #print axioms NonlinearChoiDegreeD.witt_isotropic_nonattainment_rank
@@ -20,3 +19,6 @@ import NonlinearChoiDegreeD
 #print axioms NonlinearChoiDegreeD.cubic_choi_multiplicity_sum
 #print axioms NonlinearChoiDegreeD.cubic_choi_n2_16x16_symmetric_and_traces
 #print axioms NonlinearChoiDegreeD.cubic_choi_n2_16x16_minimal_poly
+#print axioms NonlinearChoiDegreeD.cubic_n2_e_minus_half_basis_and_s3_rotation
+#print axioms NonlinearChoiDegreeD.cubic_n2_bipartition_orthogonality_cert
+#print axioms NonlinearChoiDegreeD.cubic_n2_shattering_pigeonhole_bound

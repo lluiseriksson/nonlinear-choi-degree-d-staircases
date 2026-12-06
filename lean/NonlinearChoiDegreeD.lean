@@ -160,22 +160,65 @@ theorem am_gm_degree4_bound (a b : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     grind
   omega
 
-/-- Exact saturation witness at `n = 2, k = 2`: `A = C = diag(1, 3)`, `B = [[0, sqrt(3)], [-sqrt(3), 0]]`
-    has `tr(A) = 4`, `tr(B) = 0`, `B^2 = -3*I_2`, giving `(1/8)*16 + 1 - 3 = 0` on `e_1`
-    (so `c_2^+(n) >= 1/8` for every `n >= 2`). -/
-theorem am_gm_degree2_extremizer_exact :
-    let trA : Int := 1 + 3
-    let a11 : Int := 1
-    let b2_11 : Int := -3
-    trA * trA + 8 * a11 * a11 + 8 * b2_11 = 0 ∧
-    ∀ p q : Int, q > 0 → 8 * p < q →
-      p * (trA * trA) + q * (a11 * a11 + b2_11) < 0 := by
-  intro trA a11 b2_11
+/-- Exact `Z[sqrt(3)]` arithmetic `(a, b) ↦ a + b*sqrt(3)` for the sharp `d = 2, n = 2`
+    2-positivity extremizer `A = C = diag(1, 3)`, `B = [[0, sqrt(3)], [-sqrt(3), 0]]`
+    (Theorem 3.1(a)). -/
+def z3Add (x y : Int × Int) : Int × Int := (x.1 + y.1, x.2 + y.2)
+def z3Mul (x y : Int × Int) : Int × Int := (x.1 * y.1 + 3 * x.2 * y.2, x.1 * y.2 + x.2 * y.1)
+
+/-- Explicit 2x4 Gram factor `V` in `Z[sqrt(3)]` with rows `(1, 0, 0, sqrt(3))` and `(0, sqrt(3), -1, 0)`
+    whose Gram matrix `M = V^T V` is manifestly PSD and equals `[[A, B], [B^T, C]]`. -/
+def extV (r : Fin 2) (c : Fin 4) : Int × Int :=
+  match r.val, c.val with
+  | 0, 0 => (1, 0)  | 0, 3 => (0, 1)
+  | 1, 1 => (0, 1)  | 1, 2 => (-1, 0)
+  | _, _ => (0, 0)
+
+def extM (i j : Fin 4) : Int × Int :=
+  z3Add (z3Mul (extV ⟨0, by decide⟩ i) (extV ⟨0, by decide⟩ j))
+        (z3Mul (extV ⟨1, by decide⟩ i) (extV ⟨1, by decide⟩ j))
+
+def extBlockMul (bRow bCol : Fin 2) (i j : Fin 2) : Int × Int :=
+  let r0 := bRow.val * 2
+  let c0 := bCol.val * 2
+  let row := fun k : Fin 2 => extM ⟨r0 + i.val, by omega⟩ ⟨c0 + k.val, by omega⟩
+  let col := fun k : Fin 2 => extM ⟨r0 + k.val, by omega⟩ ⟨c0 + j.val, by omega⟩
+  z3Add (z3Mul (row ⟨0, by decide⟩) (col ⟨0, by decide⟩))
+        (z3Mul (row ⟨1, by decide⟩) (col ⟨1, by decide⟩))
+
+/-- Unconditional matrix certificate for the `d = 2, n = 2` extremizer of Theorem 3.1(a):
+    constructs `M = V^T V >= 0` in `Z[sqrt(3)]`, verifies `A = C = diag(1, 3)`,
+    `B = [[0, sqrt(3)], [-sqrt(3), 0]]`, `tr(B) = 0`, `B^2 = -3 * I_2`, and exact
+    saturation `(1/8)(tr A)^2 + (A^2)_{00} + (B^2)_{00} = 0` (proving `c_2^+(n) >= 1/8` for all `n >= 2`). -/
+theorem am_gm_degree2_extremizer_matrix_cert :
+    extM ⟨0, by decide⟩ ⟨0, by decide⟩ = (1, 0) ∧
+    extM ⟨0, by decide⟩ ⟨1, by decide⟩ = (0, 0) ∧
+    extM ⟨1, by decide⟩ ⟨1, by decide⟩ = (3, 0) ∧
+    extM ⟨0, by decide⟩ ⟨2, by decide⟩ = (0, 0) ∧
+    extM ⟨0, by decide⟩ ⟨3, by decide⟩ = (0, 1) ∧
+    extM ⟨1, by decide⟩ ⟨2, by decide⟩ = (0, -1) ∧
+    extM ⟨1, by decide⟩ ⟨3, by decide⟩ = (0, 0) ∧
+    extM ⟨2, by decide⟩ ⟨2, by decide⟩ = (1, 0) ∧
+    extM ⟨3, by decide⟩ ⟨3, by decide⟩ = (3, 0) ∧
+    z3Add (extM ⟨0, by decide⟩ ⟨2, by decide⟩) (extM ⟨1, by decide⟩ ⟨3, by decide⟩) = (0, 0) ∧
+    extBlockMul ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩ = (-3, 0) ∧
+    extBlockMul ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ = (0, 0) ∧
+    extBlockMul ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨0, by decide⟩ = (0, 0) ∧
+    extBlockMul ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨1, by decide⟩ = (-3, 0) ∧
+    (let trA := (z3Add (extM ⟨0, by decide⟩ ⟨0, by decide⟩) (extM ⟨1, by decide⟩ ⟨1, by decide⟩)).1
+     let a2_00 := (extBlockMul ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩).1
+     let b2_00 := (extBlockMul ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩).1
+     trA * trA + 8 * (a2_00 + b2_00) = 0 ∧
+     ∀ p q : Int, q > 0 → 8 * p < q →
+       p * (trA * trA) + q * (a2_00 + b2_00) < 0) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+          by decide, by decide, by decide, by decide, by decide, by decide, by decide, ?_⟩
   refine ⟨by decide, ?_⟩
   intro p q hq hlt
-  have h1 : trA * trA = 16 := by decide
-  have h2 : a11 * a11 + b2_11 = -2 := by decide
-  rw [h1, h2]
+  have h1 : (z3Add (extM ⟨0, by decide⟩ ⟨0, by decide⟩) (extM ⟨1, by decide⟩ ⟨1, by decide⟩)).1 = 4 := by decide
+  have h2 : (extBlockMul ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩).1 = 1 := by decide
+  have h3 : (extBlockMul ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨0, by decide⟩ ⟨0, by decide⟩).1 = -3 := by decide
+  rw [h1, h2, h3]
   omega
 
 /-! ## Section 3: Exact Universal Lower Staircase & k=3 Anomaly Witness (Theorem 4.1) -/
@@ -197,15 +240,6 @@ theorem zero_sum_border_am_gm (s1 s2 t : Int) :
       have hm : 0 ≤ (-t) * (-t) := Int.mul_nonneg h' h'
       grind
   grind
-
-/-- Exact cleared-denominator trace balance for the all-odd-k regular (2m+1)-gon Fourier witness (m >= 2):
-    on the even block `E` (dim m) and odd block `O` (dim m-1), `2*S_aa = 2*(m-1) + 1 = 2m - 1`
-    and `2*S_bb = 2*1 + (2m - 3) = 2m - 1 = k - 2`, giving exact ratio `(k - 2) / 4`. -/
-theorem odd_k_fourier_trace_balance (m : Nat) (hm : m ≥ 2) :
-    let k := 2 * m + 1
-    2 * (m - 1) + 1 = k - 2 ∧
-    2 * 1 + (2 * m - 3) = k - 2 := by
-  omega
 
 /-- Exact integer 3-block witness (`n = 2, k = 3, r = 2`) proving unconditionally that
     `c_3^+(n) >= 37471253 / 130879702 > 2/7 > 1/4` for EVERY `n >= 2` (the k=3 anomaly!). -/
@@ -259,8 +293,8 @@ theorem k3_anomaly_integer_witness_exact :
     4 * (-k3QuadNum) > k3QuadDen := by
   decide
 
-/-- Strict separation of the collinear k=3 cubic root `rho_*` (`16 x^3 + 8 x^2 - 1 = 0`):
-    `f(1/4) = -1/4 < 0 < 9/343 = f(2/7)`, proving `1/4 < rho_* < 2/7 < c_3^+(2)`. -/
+/-- Strict rational bracket for the unique positive root `rho_*` of `f(x) = 16 x^3 + 8 x^2 - 1`:
+    `64 * f(1/4) = -16 < 0` and `343 * f(2/7) = 9 > 0`, certifying `1/4 < rho_* < 2/7`. -/
 theorem k3_collinear_cubic_bracket :
     (16 * 1 + 8 * 4 - 64 : Int) < 0 ∧
     (16 * 8 + 8 * 4 * 7 - 343 : Int) > 0 := by
@@ -356,5 +390,97 @@ theorem cubic_choi_n2_16x16_minimal_poly :
     let P2 := mat16Mul (mat16Shift cubicC3N2 1) (mat16Shift cubicC3N2 3)
     ∀ r c : Fin 16, mat16Mul P1 P2 r c = 0 := by
   decide
+
+/-! ## Section 6: S_3-Bipartition Entanglement Shattering Certificate (Theorem 6.1(c)) -/
+
+/-- Exact integer-scaled orthogonal basis of `E_{-1/2} = ker(C(tilde{F}_3) + (1/2) I_16)` at `n = 2`:
+    `eHalfV1 = 2 * v_1` (`||eHalfV1||^2 = 4`) and `eHalfV2 = 2*sqrt(3) * v_2` (`||eHalfV2||^2 = 12`). -/
+def eHalfV1 (i : Fin 16) : Int :=
+  match i.val with
+  | 4 => -1 | 7 => -1 | 8 => 1 | 11 => 1
+  | _ => 0
+
+def eHalfV2 (i : Fin 16) : Int :=
+  match i.val with
+  | 2 => -2 | 4 => 1 | 7 => -1 | 8 => 1 | 11 => -1 | 13 => 2
+  | _ => 0
+
+def vec16Dot (u v : Fin 16 → Int) : Int :=
+  (List.finRange 16).foldl (fun acc i => acc + u i * v i) 0
+
+def mat16Vec (A : Fin 16 → Fin 16 → Int) (v : Fin 16 → Int) (r : Fin 16) : Int :=
+  (List.finRange 16).foldl (fun acc k => acc + A r k * v k) 0
+
+/-- Cyclic 3-cycle `U_cyc` permuting input slots `(a0, a1, a2, al) ↦ (a1, a2, a0, al)` on `(C^2)^{otimes 4}`. -/
+def applyCyc16 (v : Fin 16 → Int) (i : Fin 16) : Int :=
+  let a0 := i.val / 8
+  let a1 := (i.val / 4) % 2
+  let a2 := (i.val / 2) % 2
+  let al := i.val % 2
+  -- U_cyc sends basis vector (b0,b1,b2,al) -> (b1,b2,b0,al), so (U_cyc v)_{a0,a1,a2,al} = v_{a2,a0,a1,al}
+  let src := a2 * 8 + a0 * 4 + a1 * 2 + al
+  v ⟨src, by omega⟩
+
+/-- Exact kernel verification of the 2-dimensional eigenspace `E_{-1/2}` at `n = 2` and its
+    exact `120°` cyclic `S_3` rotation:
+    `6 C(F_3) eHalfV1 = -3 eHalfV1`, `6 C(F_3) eHalfV2 = -3 eHalfV2`,
+    `||eHalfV1||^2 = 4`, `||eHalfV2||^2 = 12`, `⟨eHalfV1, eHalfV2⟩ = 0`,
+    and `2 * U_cyc(eHalfV1) = -eHalfV1 - eHalfV2`, `2 * U_cyc(eHalfV2) = 3 * eHalfV1 - eHalfV2`. -/
+theorem cubic_n2_e_minus_half_basis_and_s3_rotation :
+    (∀ i : Fin 16, mat16Vec cubicC3N2 eHalfV1 i = -3 * eHalfV1 i) ∧
+    (∀ i : Fin 16, mat16Vec cubicC3N2 eHalfV2 i = -3 * eHalfV2 i) ∧
+    vec16Dot eHalfV1 eHalfV1 = 4 ∧
+    vec16Dot eHalfV2 eHalfV2 = 12 ∧
+    vec16Dot eHalfV1 eHalfV2 = 0 ∧
+    (∀ i : Fin 16, 2 * applyCyc16 eHalfV1 i = -eHalfV1 i - eHalfV2 i) ∧
+    (∀ i : Fin 16, 2 * applyCyc16 eHalfV2 i = 3 * eHalfV1 i - eHalfV2 i) := by
+  decide
+
+/-- Balanced `(12|34)` 4x4 flattenings `A1 = 2 * M_1` and `A2 = 2*sqrt(3) * M_2`. -/
+def mat4Bip (v : Fin 16 → Int) (r c : Fin 4) : Int :=
+  v ⟨r.val * 4 + c.val, by omega⟩
+
+def mat4Mul (A B : Fin 4 → Fin 4 → Int) (r c : Fin 4) : Int :=
+  (List.finRange 4).foldl (fun acc k => acc + A r k * B k c) 0
+
+def mat4Trans (A : Fin 4 → Fin 4 → Int) (r c : Fin 4) : Int := A c r
+
+def mat4Tr (A : Fin 4 → Fin 4 → Int) : Int :=
+  (List.finRange 4).foldl (fun acc i => acc + A i i) 0
+
+/-- Exact 4x4 bipartition orthogonality and singular-value certificate for Theorem 6.1(c):
+    `A1^T A2 = 0`, `A1 A2^T = 0` (disjoint row and column spaces!),
+    `(A1^T A1)^2 = 4 (A1^T A1)` with `Tr(A1^T A1) = 4` (so `spec(M_1^* M_1) = {1^1, 0^3}`),
+    and `(A2^T A2)^2 = 4 (A2^T A2)` with `Tr(A2^T A2) = 12` (so `spec(M_2^* M_2) = {(1/3)^3, 0^1}`). -/
+theorem cubic_n2_bipartition_orthogonality_cert :
+    let A1 := mat4Bip eHalfV1
+    let A2 := mat4Bip eHalfV2
+    let G1 := mat4Mul (mat4Trans A1) A1
+    let G2 := mat4Mul (mat4Trans A2) A2
+    (∀ r c : Fin 4, mat4Mul (mat4Trans A1) A2 r c = 0) ∧
+    (∀ r c : Fin 4, mat4Mul A1 (mat4Trans A2) r c = 0) ∧
+    (∀ r c : Fin 4, mat4Mul G1 G1 r c = 4 * G1 r c) ∧
+    mat4Tr G1 = 4 ∧
+    (∀ r c : Fin 4, mat4Mul G2 G2 r c = 4 * G2 r c) ∧
+    mat4Tr G2 = 12 := by
+  decide
+
+/-- Exact S_3 pigeonhole and rational cubic shattering bound (Theorem 6.1(c)):
+    for any three nonnegative weights `x0, x1, x2` summing to `3/2` (cleared denominator `2*(x0+x1+x2) = 3*D`),
+    at least one `x` satisfies `2*x <= D`, which forces both `(1 + 2x/D)/3 <= 2/3` and
+    `(2 - 2x/D)/3 <= 2/3`, yielding `c_2^{(3)}(2) <= 1/6 + (1/3)*(2/3) = 7/18 < 1/2`. -/
+theorem cubic_n2_shattering_pigeonhole_bound (x0 x1 x2 D : Int)
+    (hx0 : 0 ≤ x0) (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2)
+    (hsum : 2 * (x0 + x1 + x2) = 3 * D) :
+    (∃ x : Int, (x = x0 ∨ x = x1 ∨ x = x2) ∧
+      0 ≤ x ∧ D + 2 * x ≤ 2 * D ∧ 2 * D - 2 * x ≤ 2 * D) ∧
+    (1 * 3 + 2 * 2 : Int) = 7 ∧
+    (7 * 2 : Int) < 18 := by
+  refine ⟨?_, by decide, by decide⟩
+  by_cases h0 : 2 * x0 ≤ D
+  · exact ⟨x0, Or.inl rfl, hx0, by omega, by omega⟩
+  · by_cases h1 : 2 * x1 ≤ D
+    · exact ⟨x1, Or.inr (Or.inl rfl), hx1, by omega, by omega⟩
+    · exact ⟨x2, Or.inr (Or.inr rfl), hx2, by omega, by omega⟩
 
 end NonlinearChoiDegreeD

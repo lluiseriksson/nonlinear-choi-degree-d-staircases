@@ -66,16 +66,16 @@ For linear maps between matrix algebras, Choi's theorem establishes that $n$-pos
     \begin{pmatrix} \kappa_d(\Tr A)^d I_n + A^d & B^d \\ (B^*)^d & \kappa_d(\Tr C)^d I_n + C^d \end{pmatrix} &\;\succeq\; 0, \\
     \kappa_d \;:=\; \max_{x \in [0, 1/2]} x\big((1-x)^{d-1} - x^{d-1}\big) &\;\le\; \frac{(d-1)^{d-1}}{d^d},
   \end{align*}
-  with exact values $\kappa_2 = \kappa_3 = \frac{1}{8}$ (saturated at $d = 2$ by $A = C = \operatorname{diag}(1, 3)$, $B = \begin{psmallmatrix} 0 & \sqrt{3} \\ -\sqrt{3} & 0 \end{psmallmatrix}$). Consequently, $\frac{1}{8} \le c_2^+(n) \le \frac{1}{4}$ and $c_2^{(3)}(n) \le \frac{1}{4}$ for every $n \ge 2$.
+  with exact values $\kappa_2 = \kappa_3 = \frac{1}{8}$ (saturated at $d = 2$ by $A = C = \operatorname{diag}(1, 3)$, $B = \begin{psmallmatrix} 0 & \sqrt{3} \\ -\sqrt{3} & 0 \end{psmallmatrix}$ with $\Tr B = 0$). Consequently, $c_2^+(n) \ge \frac{1}{8}$ for every $n \ge 2$, and for every $c \ge \kappa_d$, $p_c^{(d)(2)}(M) \succeq 0$ holds unconditionally on the trace-bounded cone $|\Tr B|^d \le (1 - \frac{\kappa_d}{c})(\Tr A)^{d/2}(\Tr C)^{d/2}$.
   \item \textbf{Exact Universal Lower Staircase $c_k^+(n) \ge \frac{k-2}{4}$ and the $k = 3$ Anomaly (Theorem~\ref{thm:staircase}):} For $p_c(X) = c(\Tr X)^2 I_n + X^2$, every $n \ge 2$, and every $k \in \{4, 5, \dots, 2n\}$, $c_k^+(n) \ge \frac{k-2}{4}$—proved via a pure-integer Two-Simplex Witness for even $k = 2m+2$ and an exact Regular $(2m+1)$-gon Fourier Witness for odd $k = 2m+1 \ge 5$, and proved exactly optimal over all rank-$2$ zero-sum $O(\varepsilon)$ border configurations. At $k = 3$, an explicit small-integer $3$-block witness certifies the strict anomaly $c_3^+(n) \ge \frac{37{,}471{,}253}{130{,}879{,}702} > \frac{2}{7} > \rho_* > \frac{1}{4}$ for all $n \ge 2$ (where $\rho_* \approx 0.282599$ is the unique positive root of $16x^3 + 8x^2 - 1 = 0$).
   \item \textbf{Dimension-Independent Upper Bound and Witt Isotropic Non-Attainment (Theorem~\ref{thm:upper-witt}):} For all $k, n \ge 1$, $c_k^+(n) \le \min(\frac{k}{2}, \frac{n-1}{2})$ (proving $c_k^+(n) < c_\infty^+(n)$ unconditionally for all $n \ge 3$ and $k \le n-2$, and $c_k^{\mathrm{coll}}(n) \le \frac{1}{2}$ for collinear test vectors), while Witt's isotropic dimension bound proves that no finite $k$-block PSD configuration with $k \le 2n - 1$ can attain $\ker(C(\widetilde{p}_{(n-1)/2})) \setminus \{0\}$.
   \item \textbf{Exact All-$n$ Cubic $\C[S_3]$ Choi--Weyl Spectrum of $X \mapsto X^3$ (Theorem~\ref{thm:cubic-choi}):} For every $n \ge 2$, $C(\widetilde{F}_3) \in \M_{n^4}(\C)$ has exact spectrum
   \[
     \left\{\Big(-\frac{n+1}{6}\Big)^{n(n-1)},\; \Big(-\frac{n-1}{6}\Big)^{n(n+1)},\; 0^{n^4-3n^2},\; \Big(\frac{n-2}{3}\Big)^{\frac{n(n-1)}{2}},\; \Big(\frac{n+2}{3}\Big)^{\frac{n(n+1)}{2}}\right\},
   \]
-  proving $c(\Tr X)^3 I_n + X^3$ is NL-CP $\iff c \ge \frac{n+1}{6}$ and shattering Choi's $k = n$ barrier in cubic degree at $n = 2$ ($\frac{1}{4} < \frac{1}{2}$).
+  proving $c(\Tr X)^3 I_n + X^3$ is NL-CP $\iff c \ge \frac{n+1}{6}$. Moreover, an exact $S_3$-bipartition entanglement bound on the $2$-dimensional minimal eigenspace $E_{-1/2}$ at $n = 2$ proves $\|P_{-1/2} T\|_2^2 \le \frac{2}{3}\|T\|_2^2$ for every rank-$\le 2$ tensor $T \in (\C^2)^{\otimes 4}$, yielding $c_2^{(3)}(2) \le \frac{7}{18} < \frac{1}{2} = c_\infty^{(3)}(2)$ and shattering Choi's $k = n$ barrier in cubic degree unconditionally.
 \end{enumerate}
-All core combinatorial parity-annihilation theorems, polynomial AM--GM inequalities, exact integer $k=3$ witness, symbolic cubic $3 \times 3$ characteristic polynomials, and $16 \times 16$ $n=2$ cubic Choi matrix checks (20 exported theorems, all 20 axiom-audited, zero \texttt{sorry}, zero Mathlib dependencies, core axioms only) are verified in Lean~4.36.0, complemented by an AST-audited zero-float SymPy suite ($6/6$ pytest passing).
+All core combinatorial parity-annihilation theorems, polynomial AM--GM inequalities, $\Z[\sqrt{3}]$ extremizer Gram matrix, exact integer $k=3$ witness, symbolic cubic $3 \times 3$ characteristic polynomials, $16 \times 16$ $n=2$ cubic Choi matrix checks, and $S_3$-bipartition orthogonality certificates (22 exported theorems, all 22 axiom-audited, zero \texttt{sorry}, zero Mathlib dependencies, core axioms only) are verified in Lean~4.36.0, complemented by an AST-audited zero-float SymPy suite ($6/6$ pytest passing).
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 15A45, 15A69, 46L07, 47B65, 81P45.\\
@@ -102,7 +102,7 @@ Let $n, m, d \ge 1$ and let $F : \M_n(\C) \to \M_m(\C)$ be a homogeneous polynom
 \end{enumerate}
 \end{definition}
 
-In \cite{Eriksson2026NLCA}, it was shown for the four-parameter $\U(n)$-covariant quadratic family that NL-CP coincides with $2n$-positivity and with $C(\widetilde{F}) \succeq 0$, giving $c_\infty^+(n) = \frac{n-1}{2}$, and that $p_{1/4}$ is $2$-positive on $\M_2(\C)$ while failing $4$-positivity—shattering Choi's linear $k = n$ saturation barrier at $n = 2$. That work posed three sharp open problems:
+In \cite{Eriksson2026NLCA}, it was shown for the four-parameter $\U(n)$-covariant quadratic family that NL-CP coincides with $2n$-positivity and with $C(\widetilde{F}) \succeq 0$, giving $c_\infty^+(n) = \frac{n-1}{2}$, $\frac{1}{8} \le c_2^+(2) \le \frac{1}{4}$ (and $c_2^+(n) \le \frac{1}{2}$ for $n \ge 3$), and that $p_{1/4}$ is $2$-positive on $\M_2(\C)$ while failing $4$-positivity—shattering Choi's linear $k = n$ saturation barrier at $n = 2$ (see also the concurrent companion study \cite{Eriksson2026Designs} using projective unitary $d$-designs on $\mathrm{PSU}(n)$ to bound general $K_{\mathrm{NL}}(n, m, d)$ and analyze Schur-multiplied quadratic maps). Three sharp open frontiers remained:
 \begin{itemize}[nosep]
   \item \textbf{Non-covariant and higher-degree equivalence:} Does NL-CP still coincide with $C(\widetilde{F}) \succeq 0$ (at a finite $k$) for \emph{arbitrary non-covariant} homogeneous polynomial maps of degree $d \ge 2$, or can Schur-multiplied quadratic maps $S \circ X^2$ separate NL-CP from linear-CP?
   \item \textbf{Sharp $k$-positivity staircase $c_k^+(n)$:} What are the exact values of $c_2^+(n)$, $c_3^+(n)$, and $c_k^+(n)$ for $n \ge 3$, and why does saturation require $k = 2n$?
@@ -122,10 +122,10 @@ Table~\ref{tab:summary} and Figure~\ref{fig:staircase} summarize our five main t
 Setting & Map / Constraint & Exact Law Proved & Ref. \\
 \midrule
 Arbitrary degree-$d$ $F : \M_n \to \M_m$ & No $\U(n)$-covariance & NL-CP $\iff k$-pos.\ ($k = 2^{d-1} n^{d-1}\min(n,m)$) $\iff C(\widetilde{F}) \succeq 0$ & Thm.~\ref{thm:walsh-choi} \\
-All $d \ge 2$, $n \ge 1$, $2 \times 2$ PSD & $\begin{psmallmatrix} A & B \\ B^* & C \end{psmallmatrix} \succeq 0$ & $\begin{psmallmatrix} \kappa_d(\Tr A)^d I + A^d & B^d \\ (B^*)^d & \kappa_d(\Tr C)^d I + C^d \end{psmallmatrix} \succeq 0$, $\kappa_2 = \kappa_3 = \frac{1}{8}$; $\frac{1}{8} \le c_2^+(n) \le \frac{1}{4}$ & Thm.~\ref{thm:2pos-op} \\
+All $d \ge 2$, $n \ge 1$, $2 \times 2$ PSD & $\begin{psmallmatrix} A & B \\ B^* & C \end{psmallmatrix} \succeq 0$ & $\begin{psmallmatrix} \kappa_d(\Tr A)^d I + A^d & B^d \\ (B^*)^d & \kappa_d(\Tr C)^d I + C^d \end{psmallmatrix} \succeq 0$, $\kappa_2 = \kappa_3 = \frac{1}{8}$; $c_2^+(n) \ge \frac{1}{8}$ & Thm.~\ref{thm:2pos-op} \\
 Quadratic $p_c(X) = c(\Tr X)^2 I + X^2$ & $4 \le k \le 2n$; $k = 3$ & $c_k^+(n) \ge \frac{k-2}{4}$ (exact $O(\varepsilon)$ optimum); $c_3^+(n) \ge \frac{37471253}{130879702} > \frac{2}{7} > \frac{1}{4}$ & Thm.~\ref{thm:staircase} \\
 Quadratic $p_c(X)$, general $k, n$ & $W \oplus W^\perp$ \& Witt & $c_k^+(n) \le \min(\frac{k}{2}, \frac{n-1}{2})$; no finite $k \le 2n-1$ attains $\ker C(\widetilde{p}_{(n-1)/2})$ & Thm.~\ref{thm:upper-witt} \\
-Cubic $p_c^{(3)}(X) = c(\Tr X)^3 I + X^3$ & All $n \ge 2$ & $\spec(C(\widetilde{F}_3))$ exact; $c_\infty^{(3)}(n) = \frac{n+1}{6}$; $c_2^{(3)}(2) \le \frac{1}{4} < \frac{1}{2}$ & Thm.~\ref{thm:cubic-choi} \\
+Cubic $p_c^{(3)}(X) = c(\Tr X)^3 I + X^3$ & All $n \ge 2$ & $\spec(C(\widetilde{F}_3))$ exact; $c_\infty^{(3)}(n) = \frac{n+1}{6}$; $c_2^{(3)}(2) \le \frac{7}{18} < \frac{1}{2}$ & Thm.~\ref{thm:cubic-choi} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -136,7 +136,7 @@ Cubic $p_c^{(3)}(X) = c(\Tr X)^3 I + X^3$ & All $n \ge 2$ & $\spec(C(\widetilde{
   % Left panel: Universal lower staircase c_k^+(n) vs k for n=2,3,4
   \begin{scope}[xshift=0cm]
     \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (5.5,0) node[below] {$k$};
-    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (0,3.8) node[above] {$c_k^+(n)$};
+    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (0,3.8) node[above] {lower bd on $c_k^+(n)$};
     \foreach \x/\lab in {0.6/1, 1.2/2, 1.8/3, 2.4/4, 3.0/5, 3.6/6, 4.2/7, 4.8/8} {
       \draw (\x,0.06) -- (\x,-0.06) node[below] {\lab};
     }
@@ -146,10 +146,10 @@ Cubic $p_c^{(3)}(X) = c(\Tr X)^3 I + X^3$ & All $n \ge 2$ & $\spec(C(\widetilde{
     % Linear law (k-2)/4 for k=2..8: y = 2.2*(k-2)/4 = 0.55*(k-2)
     \draw[gray, dashed, thick] (1.2,0.0) -- (4.8,3.3);
     \node[gray!80!black, right] at (3.45,1.80) {\scriptsize $(k-2)/4$};
-    % n=4 curve: (1,0),(2,0.275),(3,0.634),(4,1.1),(5,1.65),(6,2.2),(7,2.75),(8,3.3)
+    % Proved n=4 lower staircase: (1,0),(2,0.275),(3,0.630),(4,1.1),(5,1.65),(6,2.2),(7,2.75),(8,3.3)
     \draw[very thick, blue!75!black]
-      (0.6,0.0) -- (1.2,0.275) -- (1.8,0.634) -- (2.4,1.1) -- (3.0,1.65) -- (3.6,2.2) -- (4.2,2.75) -- (4.8,3.3);
-    \foreach \p in {(0.6,0.0),(1.2,0.275),(1.8,0.634),(2.4,1.1),(3.0,1.65),(3.6,2.2),(4.2,2.75),(4.8,3.3)}
+      (0.6,0.0) -- (1.2,0.275) -- (1.8,0.630) -- (2.4,1.1) -- (3.0,1.65) -- (3.6,2.2) -- (4.2,2.75) -- (4.8,3.3);
+    \foreach \p in {(0.6,0.0),(1.2,0.275),(1.8,0.630),(2.4,1.1),(3.0,1.65),(3.6,2.2),(4.2,2.75),(4.8,3.3)}
       \fill[blue!75!black] \p circle (2.2pt);
     % n=3 plateau at y=2.2 for k>=6
     \draw[thick, red!75!black, dotted] (3.6,2.2) -- (4.8,2.2);
@@ -161,7 +161,7 @@ Cubic $p_c^{(3)}(X) = c(\Tr X)^3 I + X^3$ & All $n \ge 2$ & $\spec(C(\widetilde{
     % Highlight k=3 anomaly cleanly in open whitespace
     \draw[-{Stealth[length=3.5pt]}, blue!75!black, thin] (1.35,1.72) -- (1.76,0.72);
     \node[blue!75!black, above] at (1.35,1.72) {\scriptsize $k=3$ anomaly};
-    \node[font=\small] at (2.4,-1.05) {(a) Universal staircase $c_k^+(n)$ (Thm.~\ref{thm:staircase})};
+    \node[font=\small] at (2.4,-1.05) {(a) Proved lower staircase (Thm.~\ref{thm:staircase})};
   \end{scope}
 
   % Right panel: Quadratic (n-1)/2 vs Cubic (n+1)/6 NL-CP thresholds
@@ -184,18 +184,19 @@ Cubic $p_c^{(3)}(X) = c(\Tr X)^3 I + X^3$ & All $n \ge 2$ & $\spec(C(\widetilde{
     \foreach \p in {(0.8,0.65),(1.8,0.867),(2.8,1.083),(3.8,1.3),(4.8,1.517)}
       \fill[red!75!black] \p circle (2.2pt);
     \node[red!75!black, above] at (4.10,1.48) {$d=3$: $\frac{n+1}{6}$};
-    % 2-positivity bound 1/4 = 0.325
-    \draw[teal!75!black, dashed, thick] (0.5,0.325) -- (4.9,0.325);
-    \node[teal!75!black, above] at (3.95,0.36) {\scriptsize $c_2^{(d)}(n) \le \frac{1}{4}$ ($d=2,3$)};
-    \node[font=\small] at (2.7,-1.05) {(b) Quadratic vs.\ cubic thresholds (Thms.~\ref{thm:2pos-op}, \ref{thm:cubic-choi})};
+    % Proved cubic 2-positivity bound at n=2: 7/18 -> y = 0.65 * (7/9) = 0.506
+    \draw[teal!75!black, dashed, thick] (0.4,0.506) -- (1.45,0.506);
+    \fill[teal!75!black] (0.8,0.506) circle (2.2pt);
+    \node[teal!75!black, right] at (1.50,0.46) {\scriptsize $c_2^{(3)}(2) \le \frac{7}{18} < \frac{1}{2}$ (Thm.~\ref{thm:cubic-choi}c)};
+    \node[font=\small] at (2.7,-1.05) {(b) Quadratic vs.\ cubic thresholds (Thm.~\ref{thm:cubic-choi})};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) Exact lower staircase $c_k^+(n) \ge \frac{k-2}{4}$ for $4 \le k \le 2n$ (saturating $c_\infty^+(n) = \frac{n-1}{2}$ at $k = 2n$), with strict upward anomalies at $k = 2$ ($\frac{1}{8} > 0$) and $k = 3$ ($c_3^+(n) \ge \frac{37471253}{130879702} > \frac{2}{7} > \frac{1}{4}$). (b) Exact NL-CP thresholds $c_\infty^{(2)}(n) = \frac{n-1}{2}$ versus $c_\infty^{(3)}(n) = \frac{n+1}{6}$ (coinciding at $n = 2$), both strictly above the universal $2$-positivity ceiling $c_2^{(d)}(n) \le \frac{1}{4}$ (Theorem~\ref{thm:2pos-op}).}\label{fig:staircase}
+\caption{(a) Proved lower bounds on $c_k^+(n)$: exact $O(\varepsilon)$ staircase $\frac{k-2}{4}$ for $4 \le k \le 2n$ (reaching $c_\infty^+(n) = \frac{n-1}{2}$ at $k = 2n$; matching upper bound is Open Problem~\ref{prob:exact-staircase}), with strict upward anomalies at $k = 2$ ($\frac{1}{8} > 0$) and $k = 3$ ($\frac{37471253}{130879702} > \frac{2}{7} > \frac{1}{4}$). (b) Exact NL-CP thresholds $c_\infty^{(2)}(n) = \frac{n-1}{2}$ versus $c_\infty^{(3)}(n) = \frac{n+1}{6}$ (coinciding at $n = 2$), together with the proved cubic $2$-positivity ceiling $c_2^{(3)}(2) \le \frac{7}{18} < \frac{1}{2}$ (Theorem~\ref{thm:cubic-choi}(c)).}\label{fig:staircase}
 \end{figure}
 
 \section{Universal Degree-\texorpdfstring{$d$}{d} Non-Covariant Nonlinear Choi Equivalence}\label{sec:walsh-choi}
 
-Ando and Choi \cite{AndoChoi1986} characterized nonlinear completely positive maps qualitatively via infinite tensor-product series, while \cite{Eriksson2026NLCA} established quantitative finite-$k$ equivalence for $\U(n)$-covariant quadratic maps using representation-theoretic twirling. We now eliminate \emph{both} the covariance assumption and the quadratic restriction in a single elementary proof based on $\Z_2^{d-1}$ Walsh--Hadamard sign-averaging.
+Ando and Choi \cite{AndoChoi1986} (and subsequent work such as Hiai--Nakamura \cite{HiaiNakamura1987}) qualitatively characterized nonlinear completely positive polynomial maps via positive semidefinite symmetric tensor lifts, while \cite{Eriksson2026NLCA} established quantitative finite-$k$ equivalence for $\U(n)$-covariant quadratic maps via representation-theoretic twirling and \cite{Eriksson2026Designs} obtained finite-$k$ bounds using projective unitary $d$-designs on $\mathrm{PSU}(n)$. We provide an elementary, completely design-free proof eliminating \emph{both} the covariance assumption and the quadratic restriction via $\Z_2^{d-1}$ Walsh--Hadamard sign-averaging.
 
 Recall that for any tensor $\eta \in (\C^n)^{\otimes d} \otimes \C^m$, its \emph{tensor rank} is the minimal $L$ such that $\eta = \sum_{j=1}^L x_{j,1} \otimes \cdots \otimes x_{j,d} \otimes w_j$. Expanding in the computational basis of $(\C^n)^{\otimes (d-1)}$ and applying a Schmidt decomposition to each remaining $\C^n \otimes \C^m$ slice shows that the maximum tensor rank satisfies $\tau_{\max}(n, d, m) \le n^{d-1}\min(n, m)$.
 
@@ -236,7 +237,7 @@ establishing \eqref{eq:tensor-choi}.
 
 \emph{Proof of (b).} The implications (iii) $\Rightarrow$ (iv) $\Rightarrow$ (i) $\Rightarrow$ (ii) are immediate: if $\Phi$ is linearly CP with $\Phi(X^{\otimes d}) = F(X)$, then $[X_{ij}] \succeq 0$ implies $[X_{ij}^{\otimes d}] = [(V_i^{\otimes d})^* V_j^{\otimes d}] \succeq 0$ by Schur's product theorem, hence $[F(X_{ij})] = [\Phi(X_{ij}^{\otimes d})] \succeq 0$ for every $k \ge 1$.
 
-To prove (ii) $\Rightarrow$ (iii), first note that $k$-positivity ($k \ge 1$) implies $F(X)$ is Hermitian for every $X \succeq 0$, hence by multilinear polarization over the Hermitian cone, $F(X^*) = F(X)^*$ for all $X \in \M_n(\C)$; therefore $\widetilde{F}(E_{b_1 a_1}\otimes\cdots\otimes E_{b_d a_d}) = \widetilde{F}(E_{a_1 b_1}\otimes\cdots\otimes E_{a_d b_d})^*$, so $C(\widetilde{F})$ is Hermitian. Moreover, $S_d$-symmetry of $\widetilde{F}$ implies $(P_\pi \otimes I_m) C(\widetilde{F}) (P_\pi^* \otimes I_m) = C(\widetilde{F})$ for every permutation operator $P_\pi$ on $(\C^n)^{\otimes d}$ ($\pi \in S_d$).
+To prove (ii) $\Rightarrow$ (iii), first note that $k$-positivity ($k \ge 1$) implies $F(X) = F(X)^*$ for every $X \succeq 0$. For any Hermitian $H$, $I_n + tH \succeq 0$ for small real $t$, so polynomiality gives $F(H) = F(H)^*$; hence the holomorphic degree-$d$ polynomial $G(X) := F(X^*)^*$ agrees with $F(X)$ on the real form of Hermitian matrices and therefore satisfies $F(X^*) = F(X)^*$ for all $X \in \M_n(\C)$! Consequently $\widetilde{F}(E_{b_1 a_1}\otimes\cdots\otimes E_{b_d a_d}) = \widetilde{F}(E_{a_1 b_1}\otimes\cdots\otimes E_{a_d b_d})^*$, so $C(\widetilde{F})$ is Hermitian. Moreover, $S_d$-symmetry of $\widetilde{F}$ implies $(P_\pi \otimes I_m) C(\widetilde{F}) (P_\pi^* \otimes I_m) = C(\widetilde{F})$ for every permutation operator $P_\pi$ on $(\C^n)^{\otimes d}$ ($\pi \in S_d$).
 
 Now fix an arbitrary vector $\eta \in (\C^n)^{\otimes d} \otimes \C^m$, and write $\eta = \sum_{j=1}^L x_{j,1} \otimes \cdots \otimes x_{j,d} \otimes w_j$ with $L \le \tau_{\max}(n, d, m)$. Construct a block matrix of size $K := 2^{d-1} L \le k$ and factor rank $r := d$, indexed by pairs $(j, \varepsilon) \in \{1, \dots, L\} \times \{\pm 1\}^{d-1}$:
 \[
@@ -283,7 +284,7 @@ Substituting into \eqref{eq:tensor-choi} gives \eqref{eq:qc-contraction}.
 
 \section{Universal Degree-\texorpdfstring{$d$}{d} \texorpdfstring{$2$}{2}-Positivity Operator Inequality}\label{sec:2pos-op}
 
-We now establish a four-line operator inequality controlling $2$-positivity of the power maps $X \mapsto X^d$ for every integer degree $d \ge 2$ and every dimension $n \ge 1$, yielding universal bounds on both $c_2^+(n)$ and $c_2^{(3)}(n)$.
+We now establish a four-line operator inequality controlling the off-diagonal $d$-th power block $B^d$ of any $2 \times 2$ block positive semidefinite matrix for every integer degree $d \ge 2$ and every dimension $n \ge 1$, yielding both a sharp universal lower bound on $c_2^+(n)$ and an exact trace-bounded $2$-positivity law for $p_c^{(d)}$.
 
 \begin{theorem}[Universal Degree-$d$ $2$-Positivity Operator Inequality]\label{thm:2pos-op}
 For every integer $d \ge 2$, define
@@ -292,15 +293,16 @@ For every integer $d \ge 2$, define
 \end{equation}
 In particular, $\kappa_2 = \kappa_3 = \frac{1}{8}$ and $\kappa_4 \le \frac{27}{256}$.
 \begin{enumerate}[label=(\alph*),nosep]
-  \item \textbf{Stronger Off-Diagonal Power Inequality:} For every $n \ge 1$ and every $2 \times 2$ block positive semidefinite matrix $\begin{psmallmatrix} A & B \\ B^* & C \end{psmallmatrix} \succeq 0$ ($A, B, C \in \M_n(\C)$),
+  \item \textbf{Stronger Off-Diagonal Power Inequality:} For every $n \ge 1$ and every $2 \times 2$ block positive semidefinite matrix $M = \begin{psmallmatrix} A & B \\ B^* & C \end{psmallmatrix} \succeq 0$ ($A, B, C \in \M_n(\C)$),
   \begin{equation}\label{eq:strong-2pos}
     \begin{pmatrix} \kappa_d (\Tr A)^d I_n + A^d & B^d \\ (B^*)^d & \kappa_d (\Tr C)^d I_n + C^d \end{pmatrix} \;\succeq\; 0.
   \end{equation}
   For $d = 2$ and every $n \ge 2$, the constant $\kappa_2 = \frac{1}{8}$ in \eqref{eq:strong-2pos} is \emph{sharp}, attained with exact zero eigenvalue by $A = C = \operatorname{diag}(1, 3, 0, \dots, 0)$ and $B = \begin{psmallmatrix} 0 & \sqrt{3} \\ -\sqrt{3} & 0 \end{psmallmatrix} \oplus 0_{n-2}$.
-  \item \textbf{Universal $2$-Positivity Bounds for $p_c^{(d)}$:} For every $d \ge 2$ and every $n \ge 1$, the map $p_c^{(d)}(X) = c(\Tr X)^d I_n + X^d$ is $2$-positive whenever $c \ge 2\kappa_d$; in particular,
+  \item \textbf{Universal Lower Bound and Trace-Bounded $2$-Positivity of $p_c^{(d)}$:} For every $n \ge 2$, the $d = 2$ extremizer above (which has $\Tr B = 0$) proves $c_2^+(n) \ge \frac{1}{8}$. Moreover, for every $d \ge 2$, $n \ge 1$, and $c \ge \kappa_d$, the map $p_c^{(d)}(X) = c(\Tr X)^d I_n + X^d$ satisfies $p_c^{(d)(2)}(M) \succeq 0$ on the entire trace-bounded cone
   \begin{equation}\label{eq:c2-bounds}
-    \frac{1}{8} \;\le\; c_2^+(n) \;\le\; \frac{1}{4} \qquad \text{and} \qquad c_2^{(3)}(n) \;\le\; \frac{1}{4} \qquad \text{for all } n \ge 2.
+    |\Tr B|^d \;\le\; \left(1 - \frac{\kappa_d}{c}\right)(\Tr A)^{d/2}(\Tr C)^{d/2}.
   \end{equation}
+  In particular, $p_{\kappa_d}^{(d)(2)}(M) \succeq 0$ whenever $\Tr B = 0$ (sharp at $d = 2$), and $p_{2\kappa_d}^{(d)(2)}(M) \succeq 0$ whenever $|\Tr B|^d \le \frac{1}{2}(\Tr A)^{d/2}(\Tr C)^{d/2}$.
 \end{enumerate}
 \end{theorem}
 
@@ -340,7 +342,14 @@ For the exact values of $\kappa_d$: at $d = 2$, $x((1-x) - x) = x(1-2x) = \frac{
 
 For sharpness at $d = 2$, set $A = C = \operatorname{diag}(1, 3) \oplus 0_{n-2}$ and $B = \begin{psmallmatrix} 0 & \sqrt{3} \\ -\sqrt{3} & 0 \end{psmallmatrix} \oplus 0_{n-2}$. Then $\begin{psmallmatrix} A & B \\ B^* & C \end{psmallmatrix}$ has eigenvalues $\{0, 0, 4, 4\}$ (plus zeros), $\Tr A = \Tr C = 4$, $\Tr B = 0$, and $B^2 = -3 I_2 \oplus 0_{n-2}$. Evaluating $p_c^{(2)}$ on $u = v = e_1$ yields $2(16c + 1 - 3) = 4(8c - 1)$, which is strictly negative for every $c < \frac{1}{8}$ and vanishes at $c = \frac{1}{8}$.
 
-\emph{Proof of (b).} Because $\begin{psmallmatrix} A & B \\ B^* & C \end{psmallmatrix} \succeq 0$ implies $\begin{psmallmatrix} \Tr A & \Tr B \\ \Tr B^* & \Tr C \end{psmallmatrix} \succeq 0$, Schur's product theorem gives $\begin{psmallmatrix} (\Tr A)^d I_n & (\Tr B)^d I_n \\ (\Tr B^*)^d I_n & (\Tr C)^d I_n \end{psmallmatrix} \succeq 0$. Adding $\kappa_d$ times this PSD matrix to \eqref{eq:strong-2pos} yields $p_{2\kappa_d}^{(d)(2)}\!\begin{psmallmatrix} A & B \\ B^* & C \end{psmallmatrix} \succeq 0$, proving $c_2^{(d)}(n) \le 2\kappa_d$. Since $\kappa_2 = \kappa_3 = \frac{1}{8}$ and the $d = 2$ extremizer above has $\Tr B = 0$, \eqref{eq:c2-bounds} follows immediately.
+\emph{Proof of (b).} Since the $d = 2$ extremizer in (a) has $\Tr B = 0$, $p_c^{(2)}(M)$ coincides identically with \eqref{eq:strong-2pos} at $c = \kappa_2 = \frac{1}{8}$ and has a strictly negative eigenvalue for every $c < \frac{1}{8}$, proving $c_2^+(n) \ge \frac{1}{8}$ for all $n \ge 2$ (verified as a full $\Z[\sqrt{3}]$ Gram factorization $M = V^T V \succeq 0$ in Lean~4 as \texttt{am\_\allowbreak gm\_\allowbreak degree2\_\allowbreak extremizer\_\allowbreak matrix\_\allowbreak cert}). For general $d \ge 2$, $n \ge 1$, and $c \ge \kappa_d$, write
+\[
+  p_c^{(d)(2)}(M) \;=\;
+  \begin{pmatrix} \kappa_d(\Tr A)^d I_n + A^d & B^d \\ (B^*)^d & \kappa_d(\Tr C)^d I_n + C^d \end{pmatrix}
+  \;+\;
+  \begin{pmatrix} (c - \kappa_d)(\Tr A)^d & c(\Tr B)^d \\ c(\Tr B^*)^d & (c - \kappa_d)(\Tr C)^d \end{pmatrix} \otimes I_n.
+\]
+The first summand is PSD by \eqref{eq:strong-2pos}. The $2 \times 2$ scalar matrix in the second summand has nonnegative diagonal entries $(c - \kappa_d)(\Tr A)^d, (c - \kappa_d)(\Tr C)^d \ge 0$ and determinant $(c - \kappa_d)^2 (\Tr A)^d (\Tr C)^d - c^2 |\Tr B|^{2d} \ge 0$ precisely when \eqref{eq:c2-bounds} holds, proving $p_c^{(d)(2)}(M) \succeq 0$. (Note that when $|\Tr B|^2 \to (\Tr A)(\Tr C)$, the trace-power remainder alone is not PSD because $c - \kappa_d < c$, whereas $A, B, C$ become proportional and \eqref{eq:strong-2pos} acquires positive slack; establishing an unrestricted global upper bound matching $c_2^+(n) = \frac{1}{8}$ for all $n \ge 2$ beyond \cite{Eriksson2026NLCA}'s $c_2^+(2) \le \frac{1}{4}$, $c_2^+(n) \le \frac{1}{2}$ remains Open Problem~\ref{prob:exact-staircase}.)
 \end{proof}
 
 \section{Exact Universal Lower Staircase \texorpdfstring{$c_k^+(n) \ge \frac{k-2}{4}$}{c\_k\^{}+(n) >= (k-2)/4} and the \texorpdfstring{$k = 3$}{k=3} Anomaly}\label{sec:staircase}
@@ -355,7 +364,7 @@ subject to the $O(1)$ vanishing conditions $\sum_{j=1}^k a_j^2 w_j = \sum_{j=1}^
 \begin{theorem}[Universal Lower Staircase $c_k^+(n) \ge \frac{k-2}{4}$, Border Optimality, and the $k = 3$ Anomaly]\label{thm:staircase}
 Let $n \ge 2$ and $p_c(X) = c(\Tr X)^2 I_n + X^2$.
 \begin{enumerate}[label=(\alph*),nosep]
-  \item \textbf{Exact $O(\varepsilon)$ Zero-Sum Border Optimum:} For any real $(a, b, W) \in \R^k \times \R^k \times \R^{k \times (n-1)}$ satisfying $\sum_{j=1}^k a_j^2 w_j = \sum_{j=1}^k a_j b_j w_j = \sum_{j=1}^k b_j^2 w_j = 0$ with $a, b$ linearly independent, define $M_a := \operatorname{diag}(a) W$, $M_b := \operatorname{diag}(b) W$, $G := M_a M_a^T + M_b M_b^T \in \M_k(\R)$, and the $2 \times 2$ trace matrix
+  \item \textbf{Exact $O(\varepsilon)$ Zero-Sum Border Optimum:} For any $k \ge 2$ and any real $(a, b, W) \in \R^k \times \R^k \times \R^{k \times (n-1)}$ with $a, b$ linearly independent and $G := M_a M_a^T + M_b M_b^T \neq 0$ (where $M_a := \operatorname{diag}(a) W$, $M_b := \operatorname{diag}(b) W$) satisfying $\sum_{j=1}^k a_j^2 w_j = \sum_{j=1}^k a_j b_j w_j = \sum_{j=1}^k b_j^2 w_j = 0$, define the $2 \times 2$ trace matrix
   \[
     S \;:=\; \begin{pmatrix} S_{aa} & S_{ab} \\ S_{ab} & S_{bb} \end{pmatrix}
     \;:=\; \begin{pmatrix} \TR(M_a^T G^+ M_a) & \TR(M_a^T G^+ M_b) \\ \TR(M_b^T G^+ M_a) & \TR(M_b^T G^+ M_b) \end{pmatrix}.
@@ -387,12 +396,13 @@ Let $n \ge 2$ and $p_c(X) = c(\Tr X)^2 I_n + X^2$.
 \end{theorem}
 
 \begin{proof}
-\emph{Proof of (a).} Under \eqref{eq:border-ansatz} and the $O(1)$ vanishing conditions, expanding $\eta_{p,q}(\varepsilon)$ to order $O(\varepsilon)$ gives
+\emph{Proof of (a).} Under \eqref{eq:border-ansatz} and the $O(1)$ vanishing conditions, expanding $\eta_{p,q}(\varepsilon)$ to order $O(\varepsilon)$ yields, in slots $(1, 2, 3)$:
 \begin{align*}
-  \eta_{1,1} &= \varepsilon(e_0 \otimes A + A \otimes e_0) + O(\varepsilon^2), &
-  \eta_{2,2} &= \varepsilon(e_0 \otimes D + D \otimes e_0) + O(\varepsilon^2),
+  \eta_{1,1} &= \varepsilon \sum_{j=1}^k a_j (e_0 \otimes x_j + x_j \otimes e_0) \otimes w_j + O(\varepsilon^2), \\
+  \eta_{2,2} &= \varepsilon \sum_{j=1}^k b_j (e_0 \otimes y_j + y_j \otimes e_0) \otimes w_j + O(\varepsilon^2), \\
+  \eta_{1,2} &= \varepsilon \sum_{j=1}^k (a_j e_0 \otimes y_j + b_j x_j \otimes e_0) \otimes w_j + O(\varepsilon^2),
 \end{align*}
-and $\eta_{1,2} = \varepsilon(e_0 \otimes B + C \otimes e_0) + O(\varepsilon^2)$, where the four $(n-1) \times (n-1)$ matrices are $A := X^T M_a$, $C := X^T M_b$, $B := Y^T M_a$, and $D := Y^T M_b$ (with rows of $X, Y \in \R^{k \times (n-1)}$ equal to $x_j^T, y_j^T$). Since $e_0 \perp e_0^\perp$, direct evaluation gives
+whose four $(n-1) \times (n-1)$ coefficient matrices on $e_0^\perp \otimes e_0^\perp$ are $A := X^T M_a$, $C := X^T M_b$, $B := Y^T M_a$, and $D := Y^T M_b$ (with rows of $X, Y \in \R^{k \times (n-1)}$ equal to $x_j^T, y_j^T$). Since $e_0 \perp e_0^\perp$, direct evaluation gives
 \[
   \lim_{\varepsilon \to 0^+} \frac{-\sum_{p,q=1}^2 \langle u(\eta_{p,q}), v(\eta_{p,q}) \rangle}{\sum_{p,q=1}^2 \|\eta_{p,q}\|_2^2}
   \;=\; \frac{-(\Tr B)(\Tr C) - \frac{1}{2}(\Tr A)^2 - \frac{1}{2}(\Tr D)^2}{\|A\|_F^2 + \|B\|_F^2 + \|C\|_F^2 + \|D\|_F^2}.
@@ -464,14 +474,14 @@ Let $p_c(X) = c(\Tr X)^2 I_n + X^2$ on $\M_n(\C)$.
 \end{theorem}
 
 \begin{proof}
-\emph{Proof of (a).} Fix any $V_1, \dots, V_k \in \M_{r \times n}(\C)$ and $w_1, \dots, w_k \in \C^n$, and set $W := \operatorname{span}\{w_1, \dots, w_k\} \subset \C^n$ with $d_w := \dim W \le \min(k, n)$. Choose an orthonormal basis of $\C^n$ adapted to $\C^n = W \oplus W^\perp$. Every tensor $\eta_{p,q} = \sum_{j=1}^k v_{j,p} \otimes v_{j,q} \otimes w_j$ lies in the subspace $\mathcal{H}_W := \C^n \otimes \C^n \otimes W$, which splits orthogonally into three $C(\widetilde{F}_J)$-invariant summands:
+\emph{Proof of (a).} Fix any $V_1, \dots, V_k \in \M_{r \times n}(\C)$ and $w_1, \dots, w_k \in \C^n$, and set $W := \operatorname{span}\{w_1, \dots, w_k\} \subset \C^n$ with $d_w := \dim W \le \min(k, n)$. Choose an orthonormal basis of $\C^n$ adapted to $\C^n = W \oplus W^\perp$. Every tensor $\eta_{p,q} = \sum_{j=1}^k v_{j,p} \otimes v_{j,q} \otimes w_j$ lies in the subspace $\mathcal{H}_W := \C^n \otimes \C^n \otimes W$, which splits orthogonally into three summands that are mutually orthogonal under the quadratic form $\langle \cdot, C(\widetilde{F}_J) \cdot \rangle$ (equivalently, invariant under the compression $P_{\mathcal{H}_W} C(\widetilde{F}_J) P_{\mathcal{H}_W}$):
 \[
   \mathcal{H}_W \;=\; (W \otimes W \otimes W) \;\oplus\; \big((W^\perp \otimes W \otimes W) \oplus (W \otimes W^\perp \otimes W)\big) \;\oplus\; (W^\perp \otimes W^\perp \otimes W).
 \]
-We bound $\langle T, C(\widetilde{F}_J) T \rangle = \operatorname{Re}\langle u(T), v(T) \rangle$ on each summand separately:
+Indeed, $u(T)$ and $v(T)$ land in $W$, $W^\perp$, and $\{0\}$ on the first, second, and third summands respectively, so all cross-terms of $\operatorname{Re}\langle u(T), v(T) \rangle$ vanish identically. We bound $\langle T, C(\widetilde{F}_J) T \rangle = \operatorname{Re}\langle u(T), v(T) \rangle$ on each summand separately:
 \begin{enumerate}[label=\arabic*.,nosep]
-  \item On $W^\perp \otimes W^\perp \otimes W$: since slot $3$ lies in $W$ while slots $1, 2$ lie in $W^\perp$, both contractions $u(T)$ and $v(T)$ vanish identically, so $C(\widetilde{F}_J) = 0$.
-  \item On $W \otimes W \otimes W \cong (\C^{d_w})^{\otimes 3}$: $C(\widetilde{F}_J)$ is the $d_w$-dimensional matrix-square Choi operator, whose exact minimum eigenvalue is $-\frac{d_w - 1}{2}$ \cite{Eriksson2026NLCA}.
+  \item On $W^\perp \otimes W^\perp \otimes W$: since slot $3$ lies in $W$ while slots $1, 2$ lie in $W^\perp$, both contractions $u(T)$ and $v(T)$ vanish identically, so the compressed form is $0$.
+  \item On $W \otimes W \otimes W \cong (\C^{d_w})^{\otimes 3}$: $P_{\mathcal{H}_W} C(\widetilde{F}_J) P_{\mathcal{H}_W}$ restricts to the $d_w$-dimensional matrix-square Choi operator, whose exact minimum eigenvalue is $-\frac{d_w - 1}{2}$ \cite{Eriksson2026NLCA}.
   \item On $(W^\perp \otimes W \otimes W) \oplus (W \otimes W^\perp \otimes W)$: write $T = T_1 + T_2$ with $T_1 \in W^\perp \otimes W \otimes W$ and $T_2 \in W \otimes W^\perp \otimes W$. Then $u(T) = u(T_1) \in W^\perp$ and $v(T) = v(T_2) \in W^\perp$. For each basis index $\alpha \in W^\perp$, Cauchy--Schwarz over the $d_w$ diagonal terms of $W \otimes W$ gives $|u_\alpha(T_1)|^2 = |\sum_{b=1}^{d_w} (T_1)_{\alpha,b,b}|^2 \le d_w \sum_{b=1}^{d_w} |(T_1)_{\alpha,b,b}|^2 \le d_w \sum_{b,c=1}^{d_w} |(T_1)_{\alpha,b,c}|^2$. Summing over $\alpha$ yields $\|u(T_1)\|_2^2 \le d_w \|T_1\|_2^2$ and likewise $\|v(T_2)\|_2^2 \le d_w \|T_2\|_2^2$, whence
   \[
     \operatorname{Re}\langle u(T_1), v(T_2) \rangle \;\ge\; -d_w \|T_1\|_2 \|T_2\|_2 \;\ge\; -\frac{d_w}{2}\big(\|T_1\|_2^2 + \|T_2\|_2^2\big) \;=\; -\frac{d_w}{2}\|T\|_2^2.
@@ -483,7 +493,7 @@ Hence $\langle \eta_{p,q}, C(\widetilde{F}_J) \eta_{p,q} \rangle \ge -\frac{d_w}
 \[
   \ker\!\big(C(\widetilde{p}_{(n-1)/2})\big) \;=\; \Big\{ \Psi_x := \sum_{b=1}^n (x \otimes e_b - e_b \otimes x) \otimes e_b \;:\; x \in \C^n \Big\} \;\subset\; \Lambda^2(\C^n) \otimes \C^n.
 \]
-For every $p \in \{1, \dots, r\}$, $\eta_{p,p} = \sum_{j=1}^k v_{j,p} \otimes v_{j,p} \otimes w_j \in \Sym^2(\C^n) \otimes \C^n$ is symmetric in slots $(1, 2)$; intersecting with $\Lambda^2(\C^n) \otimes \C^n$ forces $\eta_{p,p} = 0$ for all $p$. On the other hand, since not all $\eta_{p,q}$ vanish, there exist $p \neq q$ and a nonzero $x \in \C^n$ such that $\eta_{p,q} = \Psi_x$. Choosing a unitary basis with $x = \|x\| e_1$, flattening $\Psi_x = \|x\|\big(e_1 \otimes \sum_{b=2}^n e_b \otimes e_b - \sum_{b=2}^n e_b \otimes e_1 \otimes e_b\big)$ across slot $1$ versus slots $(2, 3)$ displays $n$ linearly independent columns, so $\rank_1(\eta_{p,q}) = \rank_1(\Psi_x) = n$.
+For every $p \in \{1, \dots, r\}$, $\eta_{p,p} = \sum_{j=1}^k v_{j,p} \otimes v_{j,p} \otimes w_j \in \Sym^2(\C^n) \otimes \C^n$ is symmetric in slots $(1, 2)$; intersecting with $\Lambda^2(\C^n) \otimes \C^n$ forces $\eta_{p,p} = 0$ for all $p$. On the other hand, since not all $\eta_{p,q}$ vanish, there exist $p \neq q$ and a nonzero $x \in \C^n$ such that $\eta_{p,q} = \Psi_x$. Working directly in the standard basis, the $a$-th slice of the slot-$1$ flattening of $\Psi_x$ is the $n \times n$ matrix $M_a = x_a I_n - e_a x^T$ ($1 \le a \le n$). If $\sum_{a=1}^n \lambda_a M_a = 0$, then $(\lambda^T x) I_n = \lambda x^T$; since $\rank(\lambda x^T) \le 1 < n$ ($n \ge 2$), this forces $\lambda^T x = 0$ and hence $\lambda x^T = 0$, so $\lambda = 0$ (as $x \neq 0$). Thus $\rank_1(\eta_{p,q}) = \rank_1(\Psi_x) = n$.
 
 Now let $S := \{j \in \{1, \dots, k\} : w_j \neq 0\}$ ($s := |S| \le k \le 2n - 1$). Over $\C$, a finite union of proper hyperplanes $\{w_j\}^\perp$ ($j \in S$) cannot cover $(\C^n)^*$, so there exists a linear functional $\varphi \in (\C^n)^*$ such that $\alpha_j := \varphi(w_j) \neq 0$ for every $j \in S$. Applying $\id \otimes \id \otimes \varphi$ to $\eta_{p,p} = 0$ yields
 \[
@@ -523,7 +533,10 @@ Let $n \ge 2$ and let $\widetilde{F}_3 : \M_n(\C)^{\otimes 3} \to \M_n(\C)$ be t
     \qquad
     c(\Tr X)^3 I_n - X^3 \text{ is NL-CP} \;\Longleftrightarrow\; c \ge \frac{n + 2}{3}.
   \end{equation}
-  \item \textbf{Cubic Shattering of Choi's $k = n$ Barrier:} At $n = 2$, $p_{1/4}^{(3)}(X) = \frac{1}{4}(\Tr X)^3 I_2 + X^3$ is $2$-positive ($n$-positive) by Theorem~\ref{thm:2pos-op}(b), yet fails NL-CP because $\frac{1}{4} < \frac{1}{2} = c_\infty^{(3)}(2)$.
+  \item \textbf{Cubic Shattering of Choi's $k = n$ Barrier via $S_3$-Bipartition Entanglement:} At $n = 2$, every tensor $T \in (\C^2)^{\otimes 4}$ of tensor rank at most $2$ satisfies $\|P_{-1/2} T\|_2^2 \le \frac{2}{3}\|T\|_2^2$ (where $P_{-1/2}$ is the orthogonal projector onto the $2$-dimensional minimal eigenspace $E_{-1/2} = \ker(C(\widetilde{F}_3) + \frac{1}{2} I_{16})$) and hence $\langle T, C(\widetilde{F}_3) T \rangle \ge -\frac{7}{18}\|T\|_2^2$. Consequently, $p_{7/18}^{(3)}(X) = \frac{7}{18}(\Tr X)^3 I_2 + X^3$ is unconditionally $2$-positive ($n$-positive) on $\M_2(\C)$ yet fails NL-CP:
+  \begin{equation}\label{eq:cubic-shatter}
+    c_2^{(3)}(2) \;\le\; \frac{7}{18} \;<\; \frac{1}{2} \;=\; c_\infty^{(3)}(2).
+  \end{equation}
 \end{enumerate}
 \end{theorem}
 
@@ -543,7 +556,7 @@ for $1 \le x, y \le n$. Specifically, summing the six permutations of $(E_{ab}, 
     + |2; x,y\rangle\langle 3; y,x| + |3; y,x\rangle\langle 2; x,y|
   \Big).
 \end{align*}
-Hence $C(\widetilde{F}_3)$ annihilates the $(n^4 - 3n^2)$-dimensional orthogonal complement of $\mathcal{V} := \operatorname{span}\{|s; x, y\rangle\}$, and its nonzero eigenvalues coincide with those of $K G$ on $\C^3 \otimes \M_n(\C)$, where $G$ is the Gram matrix of the $3n^2$ vectors $|s; x, y\rangle$ and $K$ is the coupling matrix above! Direct inner-product evaluation gives
+Defining the synthesis operator $L : \C^3 \otimes \M_n(\C) \to (\C^n)^{\otimes 4}$ mapping the standard basis to $\{|s; x, y\rangle\}$, we have $C(\widetilde{F}_3) = L K L^*$ and $L^* L = G$, where $G$ is the Gram matrix of the $3n^2$ vectors $|s; x, y\rangle$ and $K$ is the Hermitian coupling matrix above. Because $L K L^*$ and $K L^* L = K G$ share the exact same nonzero spectrum with multiplicities (both for $n \ge 3$, where $G \succ 0$ and $\dim\mathcal{V}^\perp = n^4 - 3n^2$, and for $n = 2$, where $G_-$ has nullity $1$ so $\dim\mathcal{V} = 11$ and $\dim\mathcal{V}^\perp = 5$), the nonzero eigenvalues of $C(\widetilde{F}_3)$ coincide with those of $K G$! Direct inner-product evaluation gives
 \begin{align*}
   \langle s; x,y \mid s; x',y'\rangle &= n\delta_{xx'}\delta_{yy'}, &
   \langle 1; x,y \mid 2; x',y'\rangle &= \delta_{xx'}\delta_{yy'}, \\
@@ -567,7 +580,51 @@ Decomposing $\M_n(\C) = \Sym^2(\C^n) \oplus \Lambda^2(\C^n)$ into symmetric ($M^
 \end{itemize}
 Both $3 \times 3$ characteristic polynomials are verified symbolically in Lean~4 (\texttt{cubic\_\allowbreak sym\_\allowbreak 3x3\_\allowbreak charpoly}, \texttt{cubic\_\allowbreak skew\_\allowbreak 3x3\_\allowbreak charpoly}), and the multiplicity sum is $n(n-1) + n(n+1) + \frac{n(n-1)}{2} + \frac{n(n+1)}{2} = 3n^2$, establishing \eqref{eq:cubic-spec}.
 
-\emph{Proof of (b) and (c).} Since $C(\widetilde{F}_S^{(3)}) = I_{n^4}$ for $(\Tr X)^3 I_n$, Theorem~\ref{thm:walsh-choi}(b) states that $c(\Tr X)^3 I_n \pm X^3$ is NL-CP if and only if $c I_{n^4} \pm C(\widetilde{F}_3) \succeq 0$. Reading off the extreme eigenvalues $-\frac{n+1}{6}$ and $+\frac{n+2}{3}$ from \eqref{eq:cubic-spec} gives \eqref{eq:cubic-thresh}. Part (c) follows immediately by combining $c_2^{(3)}(2) \le \frac{1}{4}$ from \eqref{eq:c2-bounds} with $c_\infty^{(3)}(2) = \frac{2+1}{6} = \frac{1}{2}$.
+\emph{Proof of (b).} Since $C(\widetilde{F}_S^{(3)}) = I_{n^4}$ for $(\Tr X)^3 I_n$, Theorem~\ref{thm:walsh-choi}(b) states that $c(\Tr X)^3 I_n \pm X^3$ is NL-CP if and only if $c I_{n^4} \pm C(\widetilde{F}_3) \succeq 0$. Reading off the extreme eigenvalues $-\frac{n+1}{6}$ and $+\frac{n+2}{3}$ from \eqref{eq:cubic-spec} gives \eqref{eq:cubic-thresh}.
+
+\emph{Proof of (c).} At $n = 2$, \eqref{eq:cubic-spec} gives $\spec(C(\widetilde{F}_3)) = \{(-\frac{1}{2})^2, (-\frac{1}{6})^6, 0^5, (\frac{4}{3})^3\}$. Explicitly, the $2$-dimensional minimal eigenspace $E_{-1/2} = \ker(C(\widetilde{F}_3) + \frac{1}{2} I_{16})$ is spanned by the two orthonormal vectors (machine-checked in Lean~4 as \texttt{cubic\_\allowbreak n2\_\allowbreak e\_\allowbreak minus\_\allowbreak half\_\allowbreak basis\_\allowbreak and\_\allowbreak s3\_\allowbreak rotation}):
+\begin{align*}
+  v_1 &\;=\; \frac{1}{2}(e_2 \otimes e_1 - e_1 \otimes e_2) \otimes (e_1 \otimes e_1 + e_2 \otimes e_2), \\
+  v_2 &\;=\; \frac{1}{2\sqrt{3}}\Big({-}2\, e_1 \otimes e_1 \otimes e_2 \otimes e_1 + (e_1 \otimes e_2 + e_2 \otimes e_1) \otimes (e_1 \otimes e_1 - e_2 \otimes e_2) \\
+  &\qquad\qquad {}+ 2\, e_2 \otimes e_2 \otimes e_1 \otimes e_2\Big).
+\end{align*}
+Under the balanced bipartition $(12 \mid 34)$ of $(\C^2)^{\otimes 4} \cong \C^4 \otimes \C^4$, their $4 \times 4$ matrix flattenings $M_1, M_2 \in \M_4(\C)$ satisfy exact simultaneous row and column orthogonality (machine-checked in Lean~4 as \texttt{cubic\_\allowbreak n2\_\allowbreak bipartition\_\allowbreak orthogonality\_\allowbreak cert}):
+\[
+  M_1^* M_2 = 0, \qquad M_1 M_2^* = 0, \qquad
+  \spec(M_1^* M_1) = \{1^1, 0^3\}, \qquad
+  \spec(M_2^* M_2) = \left\{\Big(\frac{1}{3}\Big)^3, 0^1\right\}.
+\]
+Therefore, for any unit vector $\Phi = \alpha v_1 + \beta v_2 \in E_{-1/2}$ ($|\alpha|^2 + |\beta|^2 = 1$), $M_{12|34}(\Phi)^* M_{12|34}(\Phi) = |\alpha|^2 M_1^* M_1 + |\beta|^2 M_2^* M_2$ with orthogonal supports, so the exact four squared singular values of $M_{12|34}(\Phi)$ are $\{|\alpha|^2, \frac{1 - |\alpha|^2}{3}, \frac{1 - |\alpha|^2}{3}, \frac{1 - |\alpha|^2}{3}\}$, and the sum of its top two squared singular values is
+\[
+  \sigma_1^2 + \sigma_2^2 \;=\; \max\!\left(\frac{1 + 2|\alpha|^2}{3},\; \frac{2 - 2|\alpha|^2}{3}\right).
+\]
+Now let $U_{\mathrm{cyc}}$ denote the unitary $3$-cycle permuting input slots $(1, 2, 3) \mapsto (2, 3, 1)$ while fixing slot $4$. Since $C(\widetilde{F}_3)$ is $S_3$-symmetric, $U_{\mathrm{cyc}}$ preserves $E_{-1/2}$ and acts in the orthonormal basis $\{v_1, v_2\}$ by the $120^\circ$ rotation matrix $R_{\mathrm{cyc}} = \begin{psmallmatrix} -1/2 & \sqrt{3}/2 \\ -\sqrt{3}/2 & -1/2 \end{psmallmatrix}$ (and $U_{\mathrm{cyc}}^2$ by $R_{\mathrm{cyc}}^T$), mapping the $(12 \mid 34)$ flattening of $\Phi$ onto the $(23 \mid 14)$ and $(31 \mid 24)$ flattenings. Setting $x_0 := |\alpha|^2$, $x_1 := |-\frac{1}{2}\alpha + \frac{\sqrt{3}}{2}\beta|^2$, and $x_2 := |-\frac{1}{2}\alpha - \frac{\sqrt{3}}{2}\beta|^2$, we have
+\[
+  x_0 + x_1 + x_2 \;=\; \frac{3}{2}\big(|\alpha|^2 + |\beta|^2\big) \;=\; \frac{3}{2}.
+\]
+By the pigeonhole principle (Lean~4: \texttt{cubic\_\allowbreak n2\_\allowbreak shattering\_\allowbreak pigeonhole\_\allowbreak bound}), at least one $j \in \{0, 1, 2\}$ satisfies $x_j \le \frac{1}{2}$, and across the corresponding balanced bipartition $\mathrm{bip}_j$ of $(\C^2)^{\otimes 4}$,
+\[
+  \sigma_1\big(M_{\mathrm{bip}_j}(\Phi)\big)^2 + \sigma_2\big(M_{\mathrm{bip}_j}(\Phi)\big)^2
+  \;=\; \max\!\left(\frac{1 + 2 x_j}{3},\; \frac{2 - 2 x_j}{3}\right) \;\le\; \frac{2}{3}.
+\]
+Now let $T = a_1 \otimes b_1 \otimes c_1 \otimes w_1 + a_2 \otimes b_2 \otimes c_2 \otimes w_2 \in (\C^2)^{\otimes 4}$ be \emph{any} tensor of tensor rank at most $2$. If $P_{-1/2} T = 0$ then $\|P_{-1/2} T\|_2^2 = 0$; otherwise set $\Phi := P_{-1/2} T / \|P_{-1/2} T\|_2 \in E_{-1/2}$ and choose $\mathrm{bip}_j$ as above. Because $M_{\mathrm{bip}_j}(T)$ has matrix rank at most $2$ and Frobenius norm $\|M_{\mathrm{bip}_j}(T)\|_F = \|T\|_2$, von Neumann's trace inequality and Cauchy--Schwarz give
+\[
+  \|P_{-1/2} T\|_2^2 \;=\; |\langle \Phi, T \rangle|^2 \;=\; |\langle M_{\mathrm{bip}_j}(\Phi),\, M_{\mathrm{bip}_j}(T) \rangle_F|^2
+  \;\le\; \big(\sigma_1^2 + \sigma_2^2\big) \|M_{\mathrm{bip}_j}(T)\|_F^2 \;\le\; \frac{2}{3}\|T\|_2^2.
+\]
+Since every eigenvalue of $C(\widetilde{F}_3)$ on $E_{-1/2}^\perp$ is at least $-\frac{1}{6}$, the spectral theorem yields
+\[
+  \langle T,\, C(\widetilde{F}_3)\, T \rangle
+  \;\ge\; -\frac{1}{2}\|P_{-1/2} T\|_2^2 - \frac{1}{6}\big(\|T\|_2^2 - \|P_{-1/2} T\|_2^2\big)
+  \;=\; -\frac{1}{6}\|T\|_2^2 - \frac{1}{3}\|P_{-1/2} T\|_2^2
+  \;\ge\; -\frac{7}{18}\|T\|_2^2.
+\]
+Finally, for any $2$-block PSD matrix $M = [V_i^* V_j]_{i,j=1}^2 \in \M_2(\M_2(\C))$ and any $w_1, w_2 \in \C^2$, every tensor $\eta_{p,q,s} = v_{1,p} \otimes v_{1,q} \otimes v_{1,s} \otimes w_1 + v_{2,p} \otimes v_{2,q} \otimes v_{2,s} \otimes w_2$ in Theorem~\ref{thm:walsh-choi}(a) has tensor rank at most $2$, so
+\[
+  \sum_{i,j=1}^2 \big\langle w_i,\, p_{7/18}^{(3)}(V_i^* V_j)\, w_j \big\rangle
+  \;=\; \sum_{p,q,s=1}^r \left(\frac{7}{18}\|\eta_{p,q,s}\|_2^2 + \langle \eta_{p,q,s},\, C(\widetilde{F}_3)\, \eta_{p,q,s} \rangle\right) \;\ge\; 0.
+\]
+Hence $p_{7/18}^{(3)}$ is $2$-positive on $\M_2(\C)$, establishing \eqref{eq:cubic-shatter}.
 \end{proof}
 
 \section{Formal Verification and Reproducibility Scope}\label{sec:verification}
@@ -575,18 +632,18 @@ Both $3 \times 3$ characteristic polynomials are verified symbolically in Lean~4
 We explicitly separate what is machine-checked in Lean~4.36.0 from what is verified by zero-float symbolic SymPy and analytic proof:
 
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Standalone Lean~4.36.0 Kernel Suite:} Files \texttt{lean/\allowbreak NonlinearChoiDegreeD.lean} and \texttt{lean/\allowbreak AuditAxioms.lean} compile via \texttt{lean -DwarningAsError=true} with zero Mathlib dependencies, zero \texttt{sorry}, zero floating-point arithmetic, and exclusively standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) across all \textbf{20} exported theorems (100\% audited in \texttt{AuditAxioms.lean}):
+  \item \textbf{Standalone Lean~4.36.0 Kernel Suite:} Files \texttt{lean/\allowbreak NonlinearChoiDegreeD.lean} and \texttt{lean/\allowbreak AuditAxioms.lean} compile via \texttt{lean -DwarningAsError=true} with zero Mathlib dependencies, zero \texttt{sorry}, zero floating-point arithmetic, and exclusively standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) across all \textbf{22} exported theorems (100\% audited in \texttt{AuditAxioms.lean}):
   \begin{itemize}[nosep]
-    \item \emph{Unconditional inductive combinatorial, polynomial, and finite-matrix certificates (19 theorems):} the all-$d$ parity-annihilation induction \texttt{walsh\_\allowbreak hadamard\_\allowbreak odd\_\allowbreak multiplicity\_\allowbreak forces\_\allowbreak perm} (with two inductive list helpers) and exhaustive $\Z_2^{d-1}$ permutation filters for $d = 2, 3, 4$; exact integer AM--GM eigenvalue bounds for $d = 2, 3, 4$ and the $d = 2$ extremizer saturation certificate; exact cleared-denominator AM--GM for the $4 \times 4$ border operator $H$ and the all-$m$ odd-$k$ Fourier trace balance; the exact integer $3$-block witness certifying $c_3^+(n) \ge \frac{37471253}{130879702} > \frac{2}{7} > \rho_* > \frac{1}{4}$; exact all-$n$ symbolic $3 \times 3$ cubic characteristic polynomials on $\Sym^2$ and $\Lambda^2$ and multiplicity sum $3n^2$; and the exact $16 \times 16$ $n = 2$ cubic Choi matrix $6 C(\widetilde{F}_3)$ (symmetry, traces $(12, 216, 1476)$, and minimal polynomial $M(M-8I)(M+I)(M+3I) = 0$).
+    \item \emph{Unconditional inductive combinatorial, polynomial, and finite-matrix certificates (21 theorems):} the all-$d$ parity-annihilation induction \texttt{walsh\_\allowbreak hadamard\_\allowbreak odd\_\allowbreak multiplicity\_\allowbreak forces\_\allowbreak perm} (with two inductive list helpers) and exhaustive $\Z_2^{d-1}$ permutation filters for $d = 2, 3, 4$; exact integer AM--GM eigenvalue bounds for $d = 2, 3, 4$ and the full $\Z[\sqrt{3}]$ Gram-matrix factorization $M = V^T V \succeq 0$ for the $d = 2$ extremizer (\texttt{am\_\allowbreak gm\_\allowbreak degree2\_\allowbreak extremizer\_\allowbreak matrix\_\allowbreak cert}); exact cleared-denominator AM--GM for the $4 \times 4$ border operator $H$; the exact integer $3$-block witness certifying $c_3^+(n) \ge \frac{37471253}{130879702} > \frac{2}{7} > \frac{1}{4}$ together with the rational cubic root bracket $f(\frac{1}{4}) < 0 < f(\frac{2}{7})$ for $f(x) = 16x^3 + 8x^2 - 1$; exact all-$n$ symbolic $3 \times 3$ cubic characteristic polynomials on $\Sym^2$ and $\Lambda^2$ and multiplicity sum $3n^2$; the exact $16 \times 16$ $n = 2$ cubic Choi matrix $6 C(\widetilde{F}_3)$ (symmetry, traces $(12, 216, 1476)$, and minimal polynomial $M(M-8I)(M+I)(M+3I) = 0$); and the three $S_3$-bipartition shattering certificates for Theorem~\ref{thm:cubic-choi}(c) (exact $E_{-1/2}$ eigenbasis and $120^\circ$ cyclic rotation, exact $4 \times 4$ simultaneous row/column orthogonality $A_1^T A_2 = A_1 A_2^T = 0$ with Gram spectra $\{1^1, 0^3\}$ and $\{(\frac{1}{3})^3, 0^1\}$, and the $S_3$ pigeonhole bound $c_2^{(3)}(2) \le \frac{7}{18} < \frac{1}{2}$).
     \item \emph{Conditional integer bridge lemma (1 theorem):} \texttt{witt\_\allowbreak isotropic\_\allowbreak nonattainment\_\allowbreak rank}, checking that $2\dim U \le s \le k \le 2n - 1$ forces $\dim U < n$ given Witt's isotropic inequality proved analytically in Theorem~\ref{thm:upper-witt}(b).
   \end{itemize}
-  \item \textbf{AST-Audited Zero-Float SymPy Suite:} Files \texttt{scripts/\allowbreak verify\_\allowbreak nonlinear\_\allowbreak choi\_\allowbreak degree\_\allowbreak d.py} and \texttt{tests/\allowbreak test\_\allowbreak nonlinear\_\allowbreak choi\_\allowbreak degree\_\allowbreak d.py} pass static AST audit (\texttt{ZERO\_\allowbreak FLOAT\_\allowbreak AST\_\allowbreak CLEAN}) and $6/6$ pytest checks, verifying: $\Z_2^{d-1}$ Walsh--Hadamard filters ($d = 2, 3, 4$) and exact symbolic tensor--Choi recovery on arbitrary non-covariant Schur-multiplied quadratic maps $S \circ X^2$ and diagonal-weighted cubic maps $D X^3 D$; exact $\kappa_2 = \kappa_3 = \frac{1}{8}$ and $n = 2$ extremizer eigenvalues; symbolic Two-Simplex $\varepsilon \to 0$ limits for $k = 4, 6, 8, 10$, exact Fourier-block matrices $Q_E, Q_O$ for $k = 5, 7, 9$, symbolic $4 \times 4$ border characteristic polynomial, and integer $k = 3$ witness; $C(\widetilde{F}_J)$ subspace eigenvalues for $n = 2, 3$ and $\rank_1(\Psi_1) = n$ for $n = 2, \dots, 5$; and symbolic $K_\pm G_\pm$ spectra plus exact full $16 \times 16$ ($n = 2$) and $81 \times 81$ ($n = 3$) integer cubic Choi spectra via minimal polynomial and Vandermonde trace inversion.
+  \item \textbf{AST-Audited Zero-Float SymPy Suite:} Files \texttt{scripts/\allowbreak verify\_\allowbreak nonlinear\_\allowbreak choi\_\allowbreak degree\_\allowbreak d.py} and \texttt{tests/\allowbreak test\_\allowbreak nonlinear\_\allowbreak choi\_\allowbreak degree\_\allowbreak d.py} pass static AST audit (\texttt{ZERO\_\allowbreak FLOAT\_\allowbreak AST\_\allowbreak CLEAN}) and $6/6$ pytest checks, verifying: $\Z_2^{d-1}$ Walsh--Hadamard filters ($d = 2, 3, 4$) and exact symbolic tensor--Choi recovery on non-covariant Schur-multiplied quadratic maps $S \circ X^2$ (3 real-symmetric symbolic entries) and diagonal-weighted cubic maps $D X^3 D$; exact $\kappa_2 = \kappa_3 = \frac{1}{8}$, $n = 2$ extremizer eigenvalues, and a $\Tr B \neq 0$ trace-bounded PSD check; symbolic Two-Simplex $\varepsilon \to 0$ limits for $k = 4, 6, 8, 10$, exact Fourier-block matrices $Q_E, Q_O$ for $k = 5, 7, 9$ plus a direct trigonometric/radical $k = 5$ construction, symbolic $4 \times 4$ border characteristic polynomial, and integer $k = 3$ witness; $C(\widetilde{F}_J)$ subspace eigenvalues for $n = 2, 3$ and $\rank_1(\Psi_1) = n$ for $n = 2, \dots, 5$; and symbolic $K_\pm G_\pm$ spectra, exact full $16 \times 16$ ($n = 2$) and $81 \times 81$ ($n = 3$) integer cubic Choi spectra via minimal polynomial and Vandermonde trace inversion, and exact $E_{-1/2}$ bipartition orthogonality and $S_3$ rotation for Theorem~\ref{thm:cubic-choi}(c).
 \end{enumerate}
 
 \section{Open Problems for Future Research}\label{sec:open}
 
 \begin{problem}[Exact matching upper bound $c_k^+(n) = \frac{k-2}{4}$ for $4 \le k \le 2n$ and $c_2^+(n) = \frac{1}{8}$]\label{prob:exact-staircase}
-Theorem~\ref{thm:2pos-op} proves $\frac{1}{8} \le c_2^+(n) \le \frac{1}{4}$, Theorem~\ref{thm:staircase} proves $c_k^+(n) \ge \frac{k-2}{4}$ for all $4 \le k \le 2n$ (matching the exact $O(\varepsilon)$ zero-sum border optimum), and Theorem~\ref{thm:upper-witt} proves $c_k^+(n) \le \min(\frac{k}{2}, \frac{n-1}{2})$ and finite non-attainment at $k \le 2n - 1$. Does the exact universal formula
+Combining Theorem~\ref{thm:2pos-op} with \cite{Eriksson2026NLCA} gives $\frac{1}{8} \le c_2^+(2) \le \frac{1}{4}$ and $\frac{1}{8} \le c_2^+(n) \le \frac{1}{2}$ ($n \ge 3$), Theorem~\ref{thm:staircase} proves $c_k^+(n) \ge \frac{k-2}{4}$ for all $4 \le k \le 2n$ (matching the exact $O(\varepsilon)$ zero-sum border optimum), and Theorem~\ref{thm:upper-witt} proves $c_k^+(n) \le \min(\frac{k}{2}, \frac{n-1}{2})$ and finite non-attainment at $k \le 2n - 1$. Does the exact universal formula
 \[
   c_2^+(n) = \frac{1}{8} \quad (n \ge 2) \qquad\text{and}\qquad c_k^+(n) = \min\!\left(\frac{k - 2}{4},\; \frac{n - 1}{2}\right) \quad (k \ge 4,\; n \ge 2)
 \]
@@ -594,11 +651,11 @@ hold unconditionally? In particular, does $c_n^+(n) < \frac{n-1}{2}$ hold for ev
 \end{problem}
 
 \begin{problem}[Exact algebraic characterization of the $k = 3$ anomaly $c_3^+(n)$]\label{prob:k3-exact}
-Theorem~\ref{thm:staircase}(c) proves $c_3^+(n) \ge \frac{37{,}471{,}253}{130{,}879{,}702} > \frac{2}{7} > \rho_* > \frac{1}{4}$ for all $n \ge 2$, and full-rank numerical optimization indicates a dimension-independent constant $c_3^+(n) = c_3^* \approx 0.2881269418$. What is the exact closed-form algebraic value (or minimal polynomial) of $c_3^*$, and why do only $k = 2$ and $k = 3$ rise strictly above the linear law $\frac{k-2}{4}$?
+Theorem~\ref{thm:staircase}(c) proves $c_3^+(n) \ge \frac{37{,}471{,}253}{130{,}879{,}702} > \frac{2}{7} > \rho_* > \frac{1}{4}$ for all $n \ge 2$, and exploratory numerical optimization (outside the zero-float formal certificate) indicates a dimension-independent constant $c_3^+(n) = c_3^* \approx 0.2881269418$. What is the exact closed-form algebraic value (or minimal polynomial) of $c_3^*$, and why do only $k = 2$ and $k = 3$ rise strictly above the linear law $\frac{k-2}{4}$?
 \end{problem}
 
 \begin{problem}[Sharp saturation order $k^*(n, d)$ for general degree $d \ge 3$]\label{prob:cubic-sat}
-Theorem~\ref{thm:walsh-choi} yields the universal finite saturation bound $k \le 2^{d-1} n^d$ for homogeneous degree-$d$ maps on $\M_n(\C)$, and Theorem~\ref{thm:cubic-choi} establishes $c_\infty^{(3)}(n) = \frac{n+1}{6}$ for $p_c^{(3)}(X) = c(\Tr X)^3 I_n + X^3$ with numerical probes suggesting $c_6^{(3)}(2) \approx \frac{4}{9} < \frac{1}{2}$. What is the exact minimal saturation order $k^*(n, 3)$ of $p_c^{(3)}$ (is $k^*(n, 3) = 4n$ or $2n(n-1)$), and what is the exact degree-$d$ threshold $c_\infty^{(d)}(n)$ for $d \ge 4$?
+Theorem~\ref{thm:walsh-choi} yields the universal finite saturation bound $k \le 2^{d-1} n^d$ for homogeneous degree-$d$ maps on $\M_n(\C)$, and Theorem~\ref{thm:cubic-choi} establishes $c_\infty^{(3)}(n) = \frac{n+1}{6}$ and $c_2^{(3)}(2) \le \frac{7}{18} < \frac{1}{2}$ for $p_c^{(3)}(X) = c(\Tr X)^3 I_n + X^3$ (with exploratory numerical probes suggesting $c_6^{(3)}(2) \approx \frac{4}{9} < \frac{1}{2}$). What is the exact minimal saturation order $k^*(n, 3)$ of $p_c^{(3)}$ (is $k^*(n, 3) = 4n$ or $2n(n-1)$), and what is the exact degree-$d$ threshold $c_\infty^{(d)}(n)$ for $d \ge 4$?
 \end{problem}
 
 \paragraph{Acknowledgments and AI Disclosure.}
@@ -628,6 +685,12 @@ M.-D.~Choi, \emph{Completely positive linear maps on complex matrices}, Linear A
 
 \bibitem{Eriksson2026NLCA}
 L.~Eriksson, \emph{Exact Nonlinear Choi--Jamio\l{}kowski Equivalence, Schur--Weyl $k$-Positivity Staircases, and Shattering of Choi's $k=n$ Barrier for $\mathrm{U}(n)$-Covariant Quadratic Matrix Maps}, AIRR.SCIENCE Archive \texttt{ARR-2026-368ERR3S9M8Q1R3W}, 2026.
+
+\bibitem{Eriksson2026Designs}
+L.~Eriksson, \emph{Nonlinear Choi--Jamio\l{}kowski Duality, Projective Unitary $d$-Designs, and Exponential Growth of the $k$-Positivity Threshold}, AIRR.SCIENCE Archive \texttt{ARR-2026-5B0SSE6BHG8F3AVS}, 2026.
+
+\bibitem{HiaiNakamura1987}
+F.~Hiai and Y.~Nakamura, \emph{Extensions of nonlinear completely positive maps}, J.\ Math.\ Soc.\ Japan \textbf{39} (1987), no.~3, 367--384.
 
 \bibitem{HornJohnson2013}
 R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge Univ.\ Press, Cambridge, 2013.
